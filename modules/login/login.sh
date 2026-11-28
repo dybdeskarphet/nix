@@ -17,7 +17,7 @@ FAILED="$(systemctl --failed --no-legend 2>/dev/null | wc -l | tr -d ' ')"
 
 BAT_COL=""
 BATS=(/sys/class/power_supply/BAT*/capacity)
-if [ "${SHOW_BATTERY:-0}" = "1" ] && [ -r "${BATS[0]}" ]; then
+if [ -r "${BATS[0]}" ]; then
   BAT_COL=" ${CYN}•${RST} ${WHT}$(<"${BATS[0]}")%${RST}"
 fi
 

@@ -4,7 +4,6 @@
     {
       pkgs,
       lib,
-      config,
       colors,
       colorHelpers,
       username,
@@ -42,10 +41,7 @@
           pkgs.systemd
           pkgs.shadow
         ];
-        text = ''
-          SHOW_BATTERY=${if config.services.upower.enable then "1" else "0"}
-          ${builtins.readFile ./login.sh}
-        '';
+        text = builtins.readFile ./login.sh;
       };
     in
     {
