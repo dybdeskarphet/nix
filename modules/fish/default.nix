@@ -12,7 +12,7 @@
     };
   # }}}
 
-  # Home Manager {{{1
+  # Home Manager {{{
   home.fish =
     {
       pkgs,
@@ -22,7 +22,7 @@
       ...
     }:
     let
-      # Abbreviations {{{2
+      # Abbreviations {{{
       nvim = lib.getExe pkgs.neovim;
       nh = lib.getExe pkgs.nh;
       tmuxp = lib.getExe pkgs.tmuxp;
@@ -75,7 +75,7 @@
       programs.fish = {
         enable = true;
 
-        # Shell Init & Prompt {{{2
+        # Shell Init & Prompt {{{
         loginShellInit = builtins.readFile ./init.fish;
 
         interactiveShellInit = ''
@@ -132,7 +132,7 @@
         };
         # }}}
 
-        # Plugins & Functions {{{2
+        # Plugins & Functions {{{
         plugins = [
           {
             name = "fzf";

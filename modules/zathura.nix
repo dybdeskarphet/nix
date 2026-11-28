@@ -12,6 +12,8 @@
     {
       programs.zathura = {
         enable = true;
+
+        # Sandbox {{{
         package = sandbox.wrap (
           { sloth, ... }:
           {
@@ -32,7 +34,9 @@
             };
           }
         );
+        # }}}
 
+        # Options & Colors {{{
         options = {
           recolor = true;
           recolor-keephue = true;
@@ -82,7 +86,9 @@
           render-loading-bg = colors.surface;
           render-loading-fg = colors.on_surface;
         };
+        # }}}
 
+        # Keybindings {{{
         extraConfig = ''
           # Fullscreen Toggle
           unmap f
@@ -154,6 +160,9 @@
           map <C-o> jumplist backward
           map <c-i> jumplist forward
         '';
+        # }}}
       };
     };
 }
+
+# -- vim: fdm=marker fdl=0

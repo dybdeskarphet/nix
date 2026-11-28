@@ -20,6 +20,7 @@
         systemd.enable = true;
         enableElephantIntegration = true;
 
+        # Settings {{{
         settings = {
           force_keyboard_focus = true;
           click_to_close = false;
@@ -61,7 +62,9 @@
             };
           };
         };
+        # }}}
 
+        # Theme & Styling {{{
         theme = {
           name = "custom";
           layout.layout = ./layout.xml;
@@ -155,6 +158,9 @@
             }
           '';
         };
+        # }}}
       };
     };
 }
+
+# -- vim: fdm=marker fdl=0

@@ -17,6 +17,7 @@ let
   swayimg = lib.getExe config.programs.swayimg.package;
 in
 {
+  # Manager & Preview {{{
   mgr = {
     ratio = [
       1
@@ -42,7 +43,9 @@ in
       0
     ];
   };
+  # }}}
 
+  # Openers {{{
   opener = {
     open_handwriting_rnote = [
       {
@@ -141,7 +144,9 @@ in
       }
     ];
   };
+  # }}}
 
+  # Open Rules {{{
   open = {
     prepend_rules = [
       {
@@ -237,7 +242,9 @@ in
       }
     ];
   };
+  # }}}
 
+  # Previewers {{{
   plugin = {
     prepend_previewers = [
       {
@@ -270,4 +277,7 @@ in
       }
     ];
   };
+  # }}}
 }
+
+# -- vim: fdm=marker fdl=0

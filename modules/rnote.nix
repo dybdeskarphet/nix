@@ -16,6 +16,7 @@
         a
       ];
 
+      # Sandbox {{{
       sandboxedRnote = sandbox.wrap (
         { sloth, ... }:
         {
@@ -36,10 +37,12 @@
           ];
         }
       );
+      # }}}
     in
     {
       home.packages = [ sandboxedRnote ];
 
+      # Dconf Settings {{{
       dconf.settings."com/github/flxzt/rnote" = {
         active-stroke-color = lib.hm.gvariant.mkTuple (c 249 245 215 1.0);
         active-fill-color = lib.hm.gvariant.mkTuple [
@@ -120,5 +123,8 @@
           };
         };
       };
+      # }}}
     };
 }
+
+# -- vim: fdm=marker fdl=0

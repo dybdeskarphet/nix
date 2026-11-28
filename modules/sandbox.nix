@@ -13,6 +13,7 @@
         inherit lib pkgs;
       };
 
+      # Base Sandbox {{{
       base =
         { sloth, ... }:
         {
@@ -62,8 +63,9 @@
             );
           };
         };
+      # }}}
 
-      # Composable capability traits
+      # Capabilities {{{
       caps = {
         net = {
           imports = [ inputs.nixpak.nixpakModules.network ];
@@ -106,7 +108,9 @@
             ];
           };
       };
+      # }}}
 
+      # Profiles {{{
       profiles = {
         offline = {
           imports = [ base ];
@@ -147,6 +151,7 @@
           ];
         };
       };
+      # }}}
     in
     {
       _module.args.sandbox = {
@@ -156,3 +161,5 @@
       // profiles;
     };
 }
+
+# -- vim: fdm=marker fdl=0

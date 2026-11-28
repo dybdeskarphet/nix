@@ -1,5 +1,6 @@
 { ... }:
 {
+  # NixOS {{{
   nixos.network =
     {
       pkgs,
@@ -93,7 +94,9 @@
       };
       # }}}
     };
+  # }}}
 
+  # Home Manager {{{
   home.network = { colors, ... }: {
     programs.impala = {
       enable = true;
@@ -113,6 +116,7 @@
       };
     };
   };
+  # }}}
 }
 
 # -- vim: fdm=marker fdl=0
