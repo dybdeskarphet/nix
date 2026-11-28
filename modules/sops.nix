@@ -1,11 +1,19 @@
 { inputs, ... }:
 {
-  nixos.sops = {
-    imports = [ inputs.sops-nix.nixosModules.sops ];
+  nixos.sops =
+    { pkgs, ... }:
+    {
+      imports = [ inputs.sops-nix.nixosModules.sops ];
 
-    sops = {
-      defaultSopsFile = "${inputs.private}/secrets.yaml";
-      age.keyFile = "/root/.config/sops/age/keys.txt";
+      environment.systemPackages = with pkgs; [
+        sops
+        age
+        ssh-to-age
+      ];
+
+      sops = {
+        defaultSopsFile = "${inputs.private}/secrets.yaml";
+        age.keyFile = "/root/.config/sops/age/keys.txt";
+      };
     };
-  };
 }

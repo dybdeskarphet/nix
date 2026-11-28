@@ -8,11 +8,6 @@
         git
         wget
         curl
-        htop
-        bubblewrap
-        sops
-        age
-        ssh-to-age
       ];
     };
   # }}}
@@ -31,10 +26,8 @@
         hyprpicker
         ripgrep
         android-tools
-        uv
         glib
         gsettings-desktop-schemas
-        python3
         axel
         ffmpeg
         imagemagick
