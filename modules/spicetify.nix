@@ -48,21 +48,23 @@
         # Keep false so spicetify-nix does not install unsandboxed spotify
         # alongside sandboxedSpotify; spicedSpotify is still built and wrapped above.
         enable = false;
-        theme = spicePkgs.themes.text;
+        theme = spicePkgs.themes.ziro;
 
         customColorScheme = {
-          accent = s colors.primary;
-          accent-active = s colors.secondary;
-          accent-inactive = s colors.surface_container_low;
-          banner = s colors.primary;
-          border-active = s colors.primary;
-          border-inactive = s colors.outline_variant;
-          header = s colors.outline;
-          highlight = s colors.surface_container_high;
+          button = s colors.primary;
+          button-active = s colors.primary;
+          button-disabled = s colors.surface_container_high;
+          card = s colors.surface_container_lowest;
           main = s colors.surface;
-          notification = s colors.blue;
+          misc = s colors.surface;
+          notification = s colors.surface_container_lowest;
           notification-error = s colors.error;
+          player = s colors.surface;
+          selected-row = s colors.primary;
+          shadow = s colors.on_primary;
+          sidebar = s colors.surface;
           subtext = s colors.on_surface_variant;
+          tab-active = s colors.primary;
           text = s colors.on_surface;
         };
       };
