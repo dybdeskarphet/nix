@@ -9,9 +9,7 @@
         isNormalUser = true;
         extraGroups = [
           "wheel"
-          "network"
           "video"
-          "audio"
         ];
         shell = pkgs.fish;
         initialPassword = "nixos";
@@ -39,7 +37,6 @@
 
       additionalPaths = [
         "${homeDir}/.local/bin"
-        "${homeDir}/code/system"
       ];
 
       allSessionVars = {
@@ -99,8 +96,6 @@
         videos = "${homeDir}/vid";
         projects = homeDir;
       };
-
-      dconf.enable = true;
     };
   # }}}
 }
