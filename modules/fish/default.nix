@@ -31,8 +31,6 @@
         enable = true;
 
         # Shell Init & Prompt {{{
-        loginShellInit = lib.mkIf osConfig.programs.niri.enable (builtins.readFile ./init.fish);
-
         interactiveShellInit = ''
           if test "$COLORTERM" = truecolor
               set -gx SUDO_PROMPT (printf '\e[38;2;${primaryRgbSeq}m\e[48;2;${primaryRgbSeq}m\e[1;38;2;0;0;0msudo\e[0m\e[38;2;${primaryRgbSeq}m \e[1;38;2;255;255;255mpassword for %%u: \e[0m')

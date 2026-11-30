@@ -32,6 +32,10 @@
         nirius
       ];
 
+      programs.fish.loginShellInit = lib.mkIf config.programs.fish.enable (
+        builtins.readFile ./init.fish
+      );
+
       systemd.user.services.niriusd = {
         Unit = {
           Description = "Nirius daemon for niri";
