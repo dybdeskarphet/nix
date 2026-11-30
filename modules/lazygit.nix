@@ -14,7 +14,7 @@
           git = {
             diffRenderers = [
               {
-                command = "${lib.getExe pkgs.delta} --syntax-theme gruvbox-dark --paging=never";
+                command = "${lib.getExe pkgs.delta} --syntax-theme base16 --paging=never";
               }
             ];
             overrideGpg = true;
