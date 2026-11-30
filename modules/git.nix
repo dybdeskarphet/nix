@@ -6,9 +6,14 @@
       env,
       lib,
       colors,
+      warn,
       ...
     }:
+    let
+      allowedSigners = env.git.allowedSigners or [ ];
+    in
     {
+      warnings = warn allowedSigners "env.git.allowedSigners";
       # Git Settings {{{
       programs.git = {
         enable = true;
@@ -64,8 +69,8 @@
       # }}}
 
       # Allowed Signers & Shell Abbrs {{{
-      xdg.configFile."git/allowed_signers" = lib.mkIf (env.git.allowedSigners or [ ] != [ ]) {
-        text = (lib.concatStringsSep "\n" env.git.allowedSigners) + "\n";
+      xdg.configFile."git/allowed_signers" = lib.mkIf (allowedSigners != [ ]) {
+        text = (lib.concatStringsSep "\n" allowedSigners) + "\n";
       };
 
       programs.fish.shellAbbrs = {
