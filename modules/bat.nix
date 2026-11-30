@@ -6,7 +6,7 @@
       programs.bat = {
         enable = true;
         config = {
-          theme = "gruvbox-dark";
+          theme = "base16";
           pager = "less -FR";
           style = "numbers,changes,header";
         };
