@@ -1,5 +1,5 @@
 function esupport
-    set ESUPPORT (sudo dmidecode -t system | grep Serial | sed 's/.*:\ //g')
+    set -l ESUPPORT (sudo dmidecode -t system | string match '*Serial*' | string replace -r '.*:\s*' '')
     echo $ESUPPORT | wl-copy
     echo "Copied to clipboard: $ESUPPORT"
 end
