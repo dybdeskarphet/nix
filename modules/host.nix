@@ -20,6 +20,49 @@ let
     config.allowUnfree = true;
   };
 
+  isTruthy =
+    v:
+    if builtins.isBool v then
+      v
+    else if v == null then
+      false
+    else if builtins.isList v then
+      v != [ ]
+    else if builtins.isString v then
+      v != ""
+    else if builtins.isAttrs v then
+      v != { }
+    else
+      true;
+
+  mkRequire = feature: cond: option: {
+    assertion = isTruthy cond;
+    message = "${feature} needs ${option} to be enabled";
+  };
+
+  mkWarn =
+    feature: cond: option:
+    lib.optional (!(isTruthy cond)) "${feature}: ${option} is disabled, skipping integration";
+
+  wrapFeature =
+    mods: f:
+    let
+      mod = mods.${f} or { };
+    in
+    if builtins.isFunction mod then
+      lib.setFunctionArgs (
+        args:
+        mod (
+          args
+          // {
+            require = mkRequire f;
+            warn = mkWarn f;
+          }
+        )
+      ) (builtins.functionArgs mod)
+    else
+      mod;
+
   sharedArgs = {
     inherit
       inputs
@@ -29,6 +72,8 @@ let
       pkgs-stable
       pkgs-small
       ;
+    require = mkRequire "unknown";
+    warn = mkWarn "unknown";
   };
 
   nixosMods = config.flake.modules.nixos or { };
@@ -45,7 +90,17 @@ let
       combinedArgs = sharedArgs // {
         inherit username;
       };
+
+      missingSandbox = lib.filter (
+        f:
+        let
+          mod = homeMods.${f} or null;
+        in
+        builtins.isFunction mod && (builtins.functionArgs mod) ? sandbox && !(builtins.elem "sandbox" features)
+      ) features;
     in
+    assert lib.assertMsg (missingSandbox == [ ])
+      "Features (${lib.concatStringsSep ", " missingSandbox}) require 'sandbox' in host features";
     lib.nixosSystem {
       specialArgs = combinedArgs;
       modules = [
@@ -58,12 +113,12 @@ let
             extraSpecialArgs = combinedArgs;
             users.${username} = {
               home.stateVersion = "25.11";
-              imports = map (f: homeMods.${f} or { }) features ++ homeModules;
+              imports = map (wrapFeature homeMods) features ++ homeModules;
             };
           };
         }
       ]
-      ++ map (f: nixosMods.${f} or { }) features
+      ++ map (wrapFeature nixosMods) features
       ++ nixosModules;
     };
 in
