@@ -18,55 +18,11 @@
       lib,
       colors,
       colorHelpers,
+      osConfig,
+      config,
       ...
     }:
     let
-      # Abbreviations {{{
-      nvim = lib.getExe pkgs.neovim;
-      nh = lib.getExe pkgs.nh;
-      tmuxp = lib.getExe pkgs.tmuxp;
-      tput = lib.getExe' pkgs.ncurses "tput";
-      cal = lib.getExe' pkgs.util-linux "cal";
-
-      generalAbbrs = {
-        ".." = "cd ..";
-        "..." = "cd ../..";
-        "...." = "cd ../../..";
-        ":q" = "exit";
-        "qq" = "exit";
-        "q" = "exit";
-        "Q" = "exit";
-
-        "b" = "${tput} bel";
-        "bell" = "${tput} bel";
-        "cal" = "${cal} --monday";
-        "date" = "LANG=tr_TR.UTF-8 date";
-        "rm" = "rm -i";
-
-        "sd" = "shutdown now";
-        "suspend" = "systemctl suspend";
-        "uefi" = "systemctl reboot --firmware-setup";
-
-        "svim" = "sudo ${nvim}";
-      };
-
-      nixAbbrs = {
-        "ned" = "${tmuxp} load nix";
-        "nsed" = "${tmuxp} load nix-private";
-        "nev" = "${nvim} ~/code/nix-private/env.nix";
-
-        "nbu" = "${nh} os boot";
-        "nbun" = "${nh} os switch";
-        "nts" = "${nh} os test";
-        "nup" = "${nh} os boot -u --commit-lock-file";
-
-        "ncl" = "${nh} clean all --keep 5";
-        "npr" = "${nh} clean all --keep 1";
-
-        "nsc" = "${nh} search";
-      };
-      # }}}
-
       primaryRgb = colorHelpers.hexToRgb colors.primary;
       primaryRgbSeq = "${toString primaryRgb.r};${toString primaryRgb.g};${toString primaryRgb.b}";
     in
@@ -155,7 +111,49 @@
           }
         ];
 
-        shellAbbrs = generalAbbrs // nixAbbrs;
+        shellAbbrs = lib.mkMerge [
+          {
+            ".." = "cd ..";
+            "..." = "cd ../..";
+            "...." = "cd ../../..";
+            ":q" = "exit";
+            "qq" = "exit";
+            "q" = "exit";
+            "Q" = "exit";
+
+            "b" = "tput bel";
+            "bell" = "tput bel";
+            "cal" = "cal --monday";
+            "date" = "LANG=tr_TR.UTF-8 date";
+            "rm" = "rm -i";
+
+            "sd" = "shutdown now";
+            "suspend" = "systemctl suspend";
+            "uefi" = "systemctl reboot --firmware-setup";
+          }
+
+          (lib.mkIf osConfig.programs.neovim.enable {
+            "svim" = "sudo nvim";
+            "nev" = "nvim ~/code/nix-private/env.nix";
+          })
+
+          (lib.mkIf config.programs.tmux.tmuxp.enable {
+            "ned" = "tmuxp load nix";
+            "nsed" = "tmuxp load nix-private";
+          })
+
+          (lib.mkIf osConfig.programs.nh.enable {
+            "nbu" = "nh os boot";
+            "nbun" = "nh os switch";
+            "nts" = "nh os test";
+            "nup" = "nh os boot -u --commit-lock-file";
+
+            "ncl" = "nh clean all --keep 5";
+            "npr" = "nh clean all --keep 1";
+
+            "nsc" = "nh search";
+          })
+        ];
       };
 
       xdg.configFile."fish/functions" = {
