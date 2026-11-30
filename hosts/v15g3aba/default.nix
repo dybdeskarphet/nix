@@ -30,7 +30,6 @@
     "fastfetch"
     "fish"
     "git"
-    "gpg"
     "htop"
     "lazygit"
     "lsd"
