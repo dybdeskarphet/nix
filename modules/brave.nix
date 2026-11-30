@@ -18,11 +18,6 @@
           url = "https://meet.google.com/home";
         }
         {
-          bin = "instagram";
-          name = "Instagram";
-          url = "https://www.instagram.com/";
-        }
-        {
           bin = "gemini";
           name = "Gemini";
           url = "https://gemini.google.com";
