@@ -1,7 +1,7 @@
 { ... }:
 {
   home.yt-dlp =
-    { config, ... }:
+    { lib, config, ... }:
     {
       programs.yt-dlp = {
         enable = true;
@@ -19,6 +19,14 @@
           retries = 10;
           fragment-retries = 10;
         };
+      };
+
+      xdg.configFile."fish/functions/ytgetplaylist.fish" = lib.mkIf config.programs.fish.enable {
+        text = ''
+          function ytgetplaylist --description "Print the playlist items of a yt-dlp supporting playlist" --wraps yt-dlp
+              yt-dlp --flat-playlist --print title $argv
+          end
+        '';
       };
     };
 }
