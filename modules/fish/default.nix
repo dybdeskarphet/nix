@@ -31,7 +31,7 @@
         enable = true;
 
         # Shell Init & Prompt {{{
-        loginShellInit = builtins.readFile ./init.fish;
+        loginShellInit = lib.mkIf osConfig.programs.niri.enable (builtins.readFile ./init.fish);
 
         interactiveShellInit = ''
           if test "$COLORTERM" = truecolor
