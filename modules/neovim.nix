@@ -1,8 +1,12 @@
 { inputs, ... }:
 {
   nixos.neovim =
-    { ... }:
+    { config, require, ... }:
     {
+      assertions = [
+        (require config.programs.nix-ld.enable "programs.nix-ld.enable")
+      ];
+
       programs.neovim = {
         enable = true;
         vimAlias = true;
