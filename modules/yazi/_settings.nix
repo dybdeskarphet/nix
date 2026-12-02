@@ -14,7 +14,6 @@ let
   pdfOpeners = existingOpeners [
     "open_document"
     "open_handwriting_rnote"
-    "convert_to_darkpdf"
   ];
   csvOpeners = [
     "edit"
@@ -49,18 +48,6 @@ in
     image_bound = [
       0
       0
-    ];
-  };
-  # }}}
-
-  # Openers {{{
-  opener = {
-    convert_to_darkpdf = [
-      {
-        run = "pdf2darkpdf %s";
-        desc = "Invert the colors of the PDF";
-        block = false;
-      }
     ];
   };
   # }}}
