@@ -5,15 +5,12 @@
       pkgs,
       env,
       config,
-      lib,
       ...
     }:
-    let
-      fzf = lib.getExe pkgs.fzf;
-    in
     {
       home.packages = with pkgs; [
         todo-txt-cli
+        fzf
       ];
 
       programs.fish.shellAbbrs = {
@@ -32,7 +29,7 @@
           set -l todo_file "${env.todotxt.current}"
           set -l list_cmd "todo.sh -p ls | grep -E '^[0-9]+'"
 
-          eval $list_cmd | ${fzf} \
+          eval $list_cmd | fzf \
             --prompt="Todo> " \
             --tiebreak=index \
             --header="Enter: Edit | Ctrl-X: Done | Ctrl-D: Delete | Ctrl-A: Add query" \
