@@ -96,11 +96,14 @@ let
         let
           mod = homeMods.${f} or null;
         in
-        builtins.isFunction mod && (builtins.functionArgs mod) ? sandbox && !(builtins.elem "sandbox" features)
+        builtins.isFunction mod
+        && (builtins.functionArgs mod) ? sandbox
+        && !(builtins.elem "sandbox" features)
       ) features;
     in
-    assert lib.assertMsg (missingSandbox == [ ])
-      "Features (${lib.concatStringsSep ", " missingSandbox}) require 'sandbox' in host features";
+    assert lib.assertMsg (
+      missingSandbox == [ ]
+    ) "Features (${lib.concatStringsSep ", " missingSandbox}) require 'sandbox' in host features";
     lib.nixosSystem {
       specialArgs = combinedArgs;
       modules = [

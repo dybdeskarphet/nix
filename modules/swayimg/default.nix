@@ -39,7 +39,8 @@
             on_surface = "${colors.on_surface}",
             outline = "${colors.outline}",
           }
-        '' + builtins.readFile ./init.lua;
+        ''
+        + builtins.readFile ./init.lua;
       };
 
       programs.yazi.settings = lib.mkIf config.programs.yazi.enable {

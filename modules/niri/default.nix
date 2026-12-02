@@ -32,9 +32,7 @@
         nirius
       ];
 
-      programs.fish.loginShellInit = lib.mkIf config.programs.fish.enable (
-        builtins.readFile ./init.fish
-      );
+      programs.fish.loginShellInit = lib.mkIf config.programs.fish.enable (builtins.readFile ./init.fish);
 
       systemd.user.services.niriusd = {
         Unit = {

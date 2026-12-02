@@ -21,8 +21,7 @@
       };
 
       hasTabletCamDeps =
-        osConfig.services.avahi.enable
-        && builtins.elem "v4l2loopback" osConfig.boot.kernelModules;
+        osConfig.services.avahi.enable && builtins.elem "v4l2loopback" osConfig.boot.kernelModules;
 
       tabletCam = pkgs.writeShellApplication {
         name = "tablet-cam";
