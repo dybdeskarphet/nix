@@ -6,25 +6,6 @@
       bold = true;
     };
     border_symbol = " ";
-    hovered = {
-      bold = true;
-      reversed = true;
-    };
-    preview_hovered = {
-      bold = true;
-      reversed = true;
-    };
-
-    tab_active = {
-      fg = colors.on_primary;
-      bg = colors.primary;
-      bold = true;
-    };
-    tab_inactive = {
-      fg = colors.primary_fixed;
-      bg = colors.on_primary_fixed;
-    };
-    tab_width = 1;
 
     find_keyword = {
       fg = colors.error;
@@ -74,9 +55,11 @@
       reversed = true;
     };
     current = {
+      bold = true;
       reversed = true;
     };
     preview = {
+      bold = true;
       reversed = true;
     };
     padding = {
@@ -115,37 +98,9 @@
       bg = colors.surface_variant;
       fg = colors.on_surface_variant;
     };
-
-    progress_label = {
-      bold = true;
-    };
-    progress_normal = {
-      fg = colors.primary;
-      bg = colors.surface_bright;
-    };
-    progress_error = {
-      fg = colors.error;
-      bg = colors.surface_bright;
-    };
-
-    permissions_t = {
-      fg = colors.outline;
-    };
-    permissions_w = {
-      fg = colors.tertiary_container;
-    };
-    permissions_x = {
-      fg = colors.error;
-    };
-    permissions_r = {
-      fg = colors.tertiary_fixed_dim;
-    };
-    permissions_s = {
-      fg = colors.primary_fixed_dim;
-    };
   };
 
-  select = {
+  pick = {
     border = {
       fg = colors.primary;
     };
@@ -165,7 +120,7 @@
     };
   };
 
-  completion = {
+  cmp = {
     border = {
       fg = colors.primary;
       bg = colors.on_primary;
@@ -217,6 +172,15 @@
   };
 
   tabs = {
+    active = {
+      fg = colors.on_primary;
+      bg = colors.primary;
+      bold = true;
+    };
+    inactive = {
+      fg = colors.primary_fixed;
+      bg = colors.on_primary_fixed;
+    };
     sep_inner = {
       open = "";
       close = "";
@@ -236,6 +200,34 @@
     sep_right = {
       open = "";
       close = "";
+    };
+
+    progress_label = {
+      bold = true;
+    };
+    progress_normal = {
+      fg = colors.primary;
+      bg = colors.surface_bright;
+    };
+    progress_error = {
+      fg = colors.error;
+      bg = colors.surface_bright;
+    };
+
+    perm_type = {
+      fg = colors.outline;
+    };
+    perm_write = {
+      fg = colors.tertiary_container;
+    };
+    perm_exec = {
+      fg = colors.error;
+    };
+    perm_read = {
+      fg = colors.tertiary_fixed_dim;
+    };
+    perm_sep = {
+      fg = colors.primary_fixed_dim;
     };
   };
 
