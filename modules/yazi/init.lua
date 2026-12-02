@@ -1,13 +1,14 @@
 -- Folder-specific rules {{{
+local mtime_sort = { by = "mtime", reverse = true, dir_first = false }
+local default_sort = { by = "natural", reverse = false, dir_first = true }
+local sort_rules = {
+	dl = mtime_sort,
+	cam = mtime_sort,
+}
+
 ps.sub("ind-sort", function(opt)
-	local cwd = cx.active.current.cwd
-	if cwd:ends_with("dl") then
-		opt.by, opt.reverse, opt.dir_first = "mtime", true, false
-	elseif cwd:ends_with("cam") then
-		opt.by, opt.reverse, opt.dir_first = "mtime", true, false
-	else
-		opt.by, opt.reverse, opt.dir_first = "natural", false, true
-	end
+	local rule = sort_rules[cx.active.current.cwd.name] or default_sort
+	opt.by, opt.reverse, opt.dir_first = rule.by, rule.reverse, rule.dir_first
 	return opt
 end)
 -- }}}
