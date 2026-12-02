@@ -1,12 +1,22 @@
 { ... }:
 {
   nixos.hardware =
-    { ... }:
+    { config, ... }:
     {
       hardware = {
         graphics.enable = true;
         enableRedistributableFirmware = true;
       };
+
+      boot = {
+        extraModulePackages = [ config.boot.kernelPackages.v4l2loopback ];
+        kernelModules = [ "v4l2loopback" ];
+        extraModprobeConfig = ''
+          options v4l2loopback devices=1 video_nr=10 card_label="Virtual Camera" exclusive_caps=1
+        '';
+      };
+
+      environment.systemPackages = [ config.boot.kernelPackages.v4l2loopback.bin ];
 
       services.fstrim.enable = true;
       services.smartd = {

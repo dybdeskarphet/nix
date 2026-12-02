@@ -77,6 +77,7 @@
     "zotero"
 
     # services
+    "avahi"
     "docker"
     "localsend"
     "openvpn"

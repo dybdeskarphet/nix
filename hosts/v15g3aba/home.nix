@@ -1,5 +1,15 @@
 { lib, colors, ... }:
+let
+  tabletCamVars = {
+    TABLET_CAM_IP = "192.168.1.4";
+    TABLET_CAM_SINK = "/dev/video10";
+    TABLET_CAM_FACING = "front";
+  };
+in
 {
+  home.sessionVariables = tabletCamVars;
+  systemd.user.sessionVariables = tabletCamVars;
+
   programs.tmux.extraConfig = lib.mkAfter ''
     set -ga status-right " #[fg=${colors.tertiary_container},bg=default,bold]#[fg=${colors.on_tertiary_container},bg=${colors.tertiary_container},bold]󰁹 #(cat /sys/class/power_supply/BAT*/capacity 2>/dev/null | head -n1)%%#[fg=${colors.tertiary_container},bg=default,bold]"
   '';
