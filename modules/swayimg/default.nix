@@ -3,6 +3,7 @@
   home.swayimg =
     {
       pkgs,
+      lib,
       config,
       colors,
       sandbox,
@@ -39,6 +40,16 @@
             outline = "${colors.outline}",
           }
         '' + builtins.readFile ./init.lua;
+      };
+
+      programs.yazi.settings = lib.mkIf config.programs.yazi.enable {
+        opener.open_img = [
+          {
+            run = "swayimg %s";
+            desc = "Open image";
+            orphan = true;
+          }
+        ];
       };
     };
 }

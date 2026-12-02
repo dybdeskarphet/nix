@@ -48,5 +48,41 @@
           '';
         };
       };
+
+      programs.yazi.settings = lib.mkIf (config.programs.yazi.enable && config.programs.fish.enable) {
+        opener = {
+          convert_to_py = [
+            {
+              run = "ipynb2py %s";
+              desc = "Convert it to .py file";
+              block = false;
+            }
+          ];
+          convert_to_ipynb = [
+            {
+              run = "py2ipynb %s";
+              desc = "Convert it to .ipynb file";
+              block = false;
+            }
+          ];
+        };
+
+        open.prepend_rules = [
+          {
+            url = "*.ipynb";
+            use = [
+              "edit"
+              "convert_to_py"
+            ];
+          }
+          {
+            mime = "text/script.python";
+            use = [
+              "edit"
+              "convert_to_ipynb"
+            ];
+          }
+        ];
+      };
     };
 }

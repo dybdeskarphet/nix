@@ -86,5 +86,22 @@
           <pen color="2147450879" width="34" wRatio="0" pressure="0" speed="0" direction="0" dash="0" gap="0" flags="1025" />
         </map>
       '';
+
+      programs.yazi.settings = lib.mkIf config.programs.yazi.enable {
+        opener.open_handwriting_write = [
+          {
+            run = "write_stylus %s";
+            desc = "Open document with Write Stylus";
+            orphan = true;
+          }
+        ];
+
+        open.prepend_rules = [
+          {
+            url = "*.svgz";
+            use = "open_handwriting_write";
+          }
+        ];
+      };
     };
 }

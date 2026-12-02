@@ -137,6 +137,28 @@
         };
         # }}}
       };
+
+      programs.yazi.settings = lib.mkIf config.programs.yazi.enable {
+        opener.play = [
+          {
+            run = "mpv --force-window=yes %s1";
+            desc = "Play";
+            orphan = true;
+          }
+          {
+            run = "mediainfo %s1; echo 'Press enter to exit'; read _";
+            block = true;
+            desc = "Show media info";
+          }
+        ];
+
+        open.prepend_rules = [
+          {
+            mime = "video/mp4";
+            use = "play";
+          }
+        ];
+      };
     };
 }
 

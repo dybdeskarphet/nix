@@ -124,6 +124,23 @@
         };
       };
       # }}}
+
+      programs.yazi.settings = lib.mkIf config.programs.yazi.enable {
+        opener.open_handwriting_rnote = [
+          {
+            run = "rnote %s";
+            desc = "Open document with Rnote";
+            orphan = true;
+          }
+        ];
+
+        open.prepend_rules = [
+          {
+            url = "*.rnote";
+            use = "open_handwriting_rnote";
+          }
+        ];
+      };
     };
 }
 

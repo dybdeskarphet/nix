@@ -4,6 +4,7 @@
     {
       pkgs,
       lib,
+      config,
       colors,
       ...
     }:
@@ -60,6 +61,16 @@
           (style colors.primary colors.surface)
           (style colors.secondary colors.surface)
           (style colors.tertiary colors.surface)
+        ];
+      };
+
+      programs.yazi.settings = lib.mkIf config.programs.yazi.enable {
+        opener.open_tw = [
+          {
+            run = "tw %s";
+            desc = "Open with tabiew";
+            block = true;
+          }
         ];
       };
     };

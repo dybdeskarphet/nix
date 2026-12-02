@@ -4,6 +4,7 @@
     {
       pkgs,
       lib,
+      config,
       osConfig,
       warn,
       ...
@@ -62,6 +63,26 @@
             }
           ];
         };
+      };
+
+      programs.yazi.settings = lib.mkIf config.programs.yazi.enable {
+        opener.install_apk = [
+          {
+            run = "adb install %s";
+            desc = "Install the APK File";
+            block = false;
+          }
+        ];
+
+        open.prepend_rules = [
+          {
+            mime = "application/android.package-archive";
+            use = [
+              "extract"
+              "install_apk"
+            ];
+          }
+        ];
       };
     };
 }

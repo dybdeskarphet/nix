@@ -32,8 +32,8 @@
           ${builtins.readFile ./init.lua}
         '';
 
-        keymap = import ./_keymap.nix { inherit pkgs lib; };
-        settings = import ./_settings.nix { inherit pkgs lib config; };
+        keymap = import ./_keymap.nix { };
+        settings = import ./_settings.nix { inherit lib config; };
         theme = import ./_theme.nix { inherit colors; };
 
         plugins = {

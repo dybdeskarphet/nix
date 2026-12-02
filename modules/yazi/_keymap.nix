@@ -1,9 +1,4 @@
-{ pkgs, lib, ... }:
-let
-  dragon = lib.getExe pkgs.dragon-drop;
-  ouch = lib.getExe pkgs.ouch;
-  zip = lib.getExe pkgs.zip;
-in
+{ ... }:
 {
   mgr = {
     prepend_keymap = [
@@ -67,7 +62,7 @@ in
       # dragon-drop
       {
         on = "<C-n>";
-        run = "shell --orphan -- ${dragon} -x -a -T %s";
+        run = "shell --orphan -- dragon -x -a -T %s";
         desc = "Open with dragon (drag-and-drop)";
       }
       {
@@ -75,7 +70,7 @@ in
           "c"
           "n"
         ];
-        run = "shell --orphan -- ${dragon} -x -a -T %s";
+        run = "shell --orphan -- dragon -x -a -T %s";
         desc = "Open with dragon (drag-and-drop)";
       }
       {
@@ -83,7 +78,7 @@ in
           "c"
           "N"
         ];
-        run = ''shell --orphan -- cp -r "$(${dragon} -t -p -x)" .'';
+        run = ''shell --orphan -- cp -r "$(dragon -t -p -x)" .'';
         desc = "Open current directory with dragon as target (drag-and-drop)";
       }
       # compression
@@ -92,8 +87,7 @@ in
           "C"
           "z"
         ];
-        run = "shell --interactive --cursor=76 -- sh -c 'for f; do set -- \"$@\" \"\${f#\"$PWD/\"}\"; shift;   
-  done; ${zip} -r \"$0\" \"$@\"' .zip %s";
+        run = ''shell --interactive --cursor=76 -- sh -c 'for f; do set -- "$@" "''${f#"$PWD/"}"; shift; done; zip -r "$0" "$@"' .zip %s'';
         desc = "Compress to .zip";
       }
       {
@@ -101,7 +95,7 @@ in
           "C"
           "t"
         ];
-        run = "shell --interactive --cursor=17 -- ${ouch} compress %s .tar.gz";
+        run = "shell --interactive --cursor=17 -- ouch compress %s .tar.gz";
         desc = "Compress to .tar.gz with Ouch";
       }
       {
@@ -109,11 +103,11 @@ in
           "C"
           "x"
         ];
-        run = "shell --interactive --cursor=24 -- ${ouch} compress --slow %s .tar.xz";
+        run = "shell --interactive --cursor=24 -- ouch compress --slow %s .tar.xz";
         desc = "Compress to .tar.xz with Ouch";
       }
+      # chmod
       {
-        # chmod
         on = [
           "c"
           "m"

@@ -72,5 +72,22 @@
           "image/tiff"
         ];
       };
+
+      programs.yazi.settings = lib.mkIf config.programs.yazi.enable {
+        opener.open_gimp = [
+          {
+            run = "gimp %s";
+            desc = "Open with GIMP";
+            orphan = true;
+          }
+        ];
+
+        open.prepend_rules = lib.mkBefore [
+          {
+            mime = "image/{xcf,adobe.photoshop}";
+            use = "open_gimp";
+          }
+        ];
+      };
     };
 }

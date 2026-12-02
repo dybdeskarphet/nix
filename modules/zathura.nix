@@ -3,6 +3,7 @@
   home.zathura =
     {
       pkgs,
+      lib,
       config,
       colors,
       colorHelpers,
@@ -161,6 +162,31 @@
           map <c-i> jumplist forward
         '';
         # }}}
+      };
+
+      programs.yazi.settings = lib.mkIf config.programs.yazi.enable {
+        opener.open_document = [
+          {
+            run = "zathura %s";
+            desc = "Open document with Zathura";
+            orphan = true;
+          }
+        ];
+
+        open.prepend_rules = lib.mkMerge [
+          (lib.mkBefore [
+            {
+              mime = "image/djvu";
+              use = "open_document";
+            }
+          ])
+          [
+            {
+              mime = "application/{epub,epub+zip}";
+              use = "open_document";
+            }
+          ]
+        ];
       };
     };
 }
