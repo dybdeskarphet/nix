@@ -50,14 +50,6 @@
             package = pkgs.yaziPlugins.git;
             setup = true;
           };
-
-          fg = pkgs.fetchFromGitHub {
-            owner = "DreamMaoMao";
-            repo = "fg.yazi";
-            rev = "629ee224ab027a7dece548ebac3618a8a9b0bc16";
-            hash = "sha256-ZoIYzXATPjLYSF7kH5UXgj6Ax1+HwL007iSG59x17qA=";
-          };
-
           djvu = pkgs.fetchFromGitHub {
             owner = "Shallow-Seek";
             repo = "djvu-view.yazi";
