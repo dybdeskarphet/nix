@@ -22,6 +22,8 @@ let
     "open_office"
     "open_tw"
   ];
+
+  richPreview = ''piper -- rich -a none -L "$1"'';
 in
 {
   # Manager & Preview {{{
@@ -111,11 +113,11 @@ in
       }
       {
         url = "*.{csv,md,rst,ipynb}";
-        run = ''piper -- rich -a none -L "$1"'';
+        run = richPreview;
       }
       {
         mime = "application/json";
-        run = ''piper -- rich -a none -L "$1"'';
+        run = richPreview;
       }
     ];
   };
