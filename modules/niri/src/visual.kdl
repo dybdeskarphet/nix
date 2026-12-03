@@ -102,6 +102,13 @@ window-rule {
   background-effect {
     blur true
   }
+  popups {
+    geometry-corner-radius 8
+    background-effect {
+      blur true
+      xray false
+    }
+  }
 }
 
 recent-windows {
