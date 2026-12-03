@@ -56,8 +56,8 @@
           include "~/.config/niri/src/input.kdl"
           include "~/.config/niri/src/internal.kdl"
           include "~/.config/niri/src/keybindings.kdl"
-          include "~/.config/niri/src/rules.kdl"
           include "~/.config/niri/src/visual.kdl"
+          include "~/.config/niri/src/rules.kdl"
           include "~/.config/niri/extra.kdl"
 
           layout {

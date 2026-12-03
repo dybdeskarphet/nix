@@ -1,6 +1,6 @@
 binds {
-    Mod+Return hotkey-overlay-title="Open the terminal" { spawn-sh "footclient"; }
-    Mod+Shift+Return hotkey-overlay-title="Open the terminal" { spawn-sh "foot"; }
+    Mod+Return hotkey-overlay-title="Open the terminal" { spawn "footclient"; }
+    Mod+Shift+Return hotkey-overlay-title="Open the terminal" { spawn "foot"; }
     Mod+P hotkey-overlay-title="Open application launcher" { spawn-sh "nc -U \"$XDG_RUNTIME_DIR/walker/walker.sock\" </dev/null"; }
     Mod+W hotkey-overlay-title="Open browser" { spawn "brave"; }
     Mod+Shift+V hotkey-overlay-title="Open clipboard manager" { spawn "footclient" "-a" "clipse" "-T" "clipse" "clipse"; }
@@ -34,7 +34,7 @@ binds {
     Mod+Shift+WheelScrollDown      { move-column-to-workspace-down; }
     Mod+Shift+WheelScrollUp        { move-column-to-workspace-up; }
 
-    Mod+X { spawn-sh "nirius toggle-follow-mode";}
+    Mod+X { spawn "nirius" "toggle-follow-mode"; }
 
     Mod+N  { focus-monitor-left; }
     Mod+M { focus-monitor-right; }
@@ -92,31 +92,31 @@ binds {
     Mod+Shift+O hotkey-overlay-title="Use OCR by selection" { spawn "screenshot" "ocr"; }
 
     // FN Keys
-    XF86AudioLowerVolume hotkey-overlay-title="Volume down" { spawn "volumectl" "-u" "down";}
-    XF86AudioRaiseVolume hotkey-overlay-title="Volume up" { spawn "volumectl" "-u" "up"; }
-    XF86AudioMute { spawn "volumectl" "toggle-mute"; }
-    XF86AudioPlay { spawn "playerctl" "play-pause"; }
-    Ctrl+XF86AudioPlay { spawn "playerctl" "previous"; }
-    Alt+XF86AudioPlay { spawn "playerctl" "next"; }
-    XF86AudioStop { spawn "playerctl" "stop"; }
-    XF86AudioNext { spawn "playerctl" "next"; }
-    XF86AudioPrev { spawn "playerctl" "previous"; }
-    XF86MonBrightnessUp hotkey-overlay-title="Brightness up" { spawn "lightctl" "up"; }
-    XF86MonBrightnessDown hotkey-overlay-title="Brightness down" { spawn "lightctl" "down"; }
-    Mod+XF86MonBrightnessUp hotkey-overlay-title=null  { spawn "lightctl" "set" "100"; }
-    Mod+XF86MonBrightnessDown hotkey-overlay-title=null { spawn "lightctl" "set" "0"; }
-    XF86AudioMicMute { spawn-sh "volumectl -m -a toggle-mute && pkill -RTMIN+5 waybar"; }
-    XF86HomePage { spawn-sh "volumectl -m -a toggle-mute && pkill -RTMIN+5 waybar"; }
+    XF86AudioLowerVolume allow-when-locked=true hotkey-overlay-title="Volume down" { spawn "volumectl" "-u" "down"; }
+    XF86AudioRaiseVolume allow-when-locked=true hotkey-overlay-title="Volume up" { spawn "volumectl" "-u" "up"; }
+    XF86AudioMute allow-when-locked=true { spawn "volumectl" "toggle-mute"; }
+    XF86AudioPlay allow-when-locked=true { spawn "playerctl" "play-pause"; }
+    Ctrl+XF86AudioPlay allow-when-locked=true { spawn "playerctl" "previous"; }
+    Alt+XF86AudioPlay allow-when-locked=true { spawn "playerctl" "next"; }
+    XF86AudioStop allow-when-locked=true { spawn "playerctl" "stop"; }
+    XF86AudioNext allow-when-locked=true { spawn "playerctl" "next"; }
+    XF86AudioPrev allow-when-locked=true { spawn "playerctl" "previous"; }
+    XF86MonBrightnessUp allow-when-locked=true hotkey-overlay-title="Brightness up" { spawn "lightctl" "up"; }
+    XF86MonBrightnessDown allow-when-locked=true hotkey-overlay-title="Brightness down" { spawn "lightctl" "down"; }
+    Mod+XF86MonBrightnessUp allow-when-locked=true hotkey-overlay-title=null { spawn "lightctl" "set" "100"; }
+    Mod+XF86MonBrightnessDown allow-when-locked=true hotkey-overlay-title=null { spawn "lightctl" "set" "0"; }
+    XF86AudioMicMute allow-when-locked=true { spawn-sh "volumectl -m -a toggle-mute && pkill -RTMIN+5 waybar"; }
+    XF86HomePage allow-when-locked=true { spawn-sh "volumectl -m -a toggle-mute && pkill -RTMIN+5 waybar"; }
     XF86Calculator { spawn "footclient" "-T" "qalc" "-a" "qalc" "qalc"; }
     XF86Launch4 { spawn-sh "pkill -SIGUSR1 waybar"; }
 
     // TKL Extras
     Mod+C hotkey-overlay-title="Open the calculator" { spawn "footclient" "-T" "qalc" "-a" "qalc" "qalc"; }
-    ISO_Level3_Shift+K { spawn-sh "volumectl -a -m toggle-mute && pkill -RTMIN+5 waybar"; }
-    ISO_Level3_Shift+L { spawn "volumectl" "-m" "up"; }
-    ISO_Level3_Shift+J { spawn "volumectl" "-m" "down"; }
+    ISO_Level3_Shift+K allow-when-locked=true { spawn-sh "volumectl -a -m toggle-mute && pkill -RTMIN+5 waybar"; }
+    ISO_Level3_Shift+L allow-when-locked=true { spawn "volumectl" "-m" "up"; }
+    ISO_Level3_Shift+J allow-when-locked=true { spawn "volumectl" "-m" "down"; }
 
     Mod+Space hotkey-overlay-title="Close the latest notification" { spawn "makoctl" "dismiss"; }
-    Mod+b hotkey-overlay-title="Show notification history" { spawn "footclient" "-T" "Notification History" "sh" "-c" "makoctl history -j | tw -f json"; }
-    Mod+shift+b hotkey-overlay-title="Toggle do-not-disturb mode" { spawn "makoctl" "mode" "-t" "dnd"; }
+    Mod+B hotkey-overlay-title="Show notification history" { spawn "footclient" "-a" "ntfyhistory" "-T" "Notification History" "sh" "-c" "makoctl history -j | tw -f json"; }
+    Mod+Shift+B hotkey-overlay-title="Toggle do-not-disturb mode" { spawn "makoctl" "mode" "-t" "dnd"; }
 } 
