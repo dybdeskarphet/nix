@@ -16,7 +16,7 @@
           colorScheme = "terminal";
           altScreenMode = "default";
           agentMode = "";
-          enableTerminalSandbox = true;
+          enableTerminalSandbox = false;
           allowNonWorkspaceAccess = false;
           toolPermission = "request-review";
           artifactReviewPolicy = "asks-for-review";
@@ -30,6 +30,8 @@
             "command(nix flake check)"
             "command(nix eval)"
             "command(nix-instantiate --parse)"
+            "command(rg)"
+            "command(fd)"
             "read_file(/nix/store)"
             "read_file(/run/current-system)"
             "read_url(nixos.org)"
