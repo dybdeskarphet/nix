@@ -16,6 +16,7 @@
         settings = {
           sunshine_name = "nixos";
           audio_sink = "sunshine_sink";
+          capture = "wlr";
           output_name = "Virtual-1";
           stream_audio = "disabled";
         };
