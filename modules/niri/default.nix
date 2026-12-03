@@ -62,8 +62,8 @@
 
           layout {
               border {
-                  active-color "${colors.primary}"
-                  inactive-color "${colors.on_secondary_fixed_variant}"
+                  active-gradient from="#${colorHelpers.stripHash colors.primary}e6" to="#${colorHelpers.stripHash colors.outline}99" angle=45
+                  inactive-color "#${colorHelpers.stripHash colors.outline_variant}cc"
                   urgent-color "${colors.error_container}"
               }
               insert-hint {
