@@ -8,6 +8,9 @@ window-rule {
 layout {
     gaps 0
     border {
-        width 0
+        off
+    }
+    shadow {
+        off
     }
 }

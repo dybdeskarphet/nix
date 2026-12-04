@@ -2,11 +2,6 @@ overview {
   backdrop-color "transparent"
 }
 
-cursor {
-    xcursor-theme "Adwaita"
-    xcursor-size 24
-}
-
 hotkey-overlay {
   skip-at-startup
 }

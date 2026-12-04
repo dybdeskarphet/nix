@@ -59,6 +59,13 @@
           include "~/.config/niri/src/visual.kdl"
           include "~/.config/niri/src/rules.kdl"
           include "~/.config/niri/extra.kdl"
+          ${lib.optionalString ((config.gtk.cursorTheme.name or null) != null) ''
+
+          cursor {
+              xcursor-theme "${config.gtk.cursorTheme.name}"
+              xcursor-size ${toString config.gtk.cursorTheme.size}
+          }
+          ''}
 
           layout {
               border {

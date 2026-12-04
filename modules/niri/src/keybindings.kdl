@@ -69,10 +69,6 @@ binds {
     Mod+Shift+8 { move-column-to-workspace 8; }
     Mod+Shift+9 { move-column-to-workspace 9; }
 
-    // WARN: This works but somehow config validator gives an error
-    // Alt+Tab { focus-column-previous; }
-    // Alt+Tab { focus-workspace-previous; }
-
     Mod+Comma  { consume-window-into-column; }
     Mod+Period { expel-window-from-column; }
 
