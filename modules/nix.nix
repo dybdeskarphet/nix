@@ -68,6 +68,22 @@
                   old.postBuild;
             });
         })
+        (final: prev: {
+          # Work around upstream localsend-1.18.0 wrapper quoting bug in LD_LIBRARY_PATH
+          localsend = final.symlinkJoin {
+            name = "localsend-${prev.localsend.version}";
+            paths = [ prev.localsend ];
+            nativeBuildInputs = [ final.makeWrapper ];
+            postBuild = ''
+              rm -f $out/bin/localsend_app
+              makeWrapper ${prev.localsend}/bin/localsend_app $out/bin/localsend_app \
+                --prefix LD_LIBRARY_PATH : "${
+                  final.lib.makeLibraryPath [ final.zlib ]
+                }:${prev.localsend}/app/localsend/lib"
+            '';
+            inherit (prev.localsend) meta;
+          };
+        })
       ];
       # }}}
 
