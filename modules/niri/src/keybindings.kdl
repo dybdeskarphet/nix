@@ -3,7 +3,6 @@ binds {
     Mod+Shift+Return hotkey-overlay-title="Open the terminal" { spawn "foot"; }
     Mod+P hotkey-overlay-title="Open application launcher" { spawn-sh "nc -U \"$XDG_RUNTIME_DIR/walker/walker.sock\" </dev/null"; }
     Mod+W hotkey-overlay-title="Open browser" { spawn "brave"; }
-    Mod+Shift+V hotkey-overlay-title="Open clipboard manager" { spawn "footclient" "-a" "clipse" "-T" "clipse" "clipse"; }
 
     Mod+O repeat=false { toggle-overview; }
     Mod+Shift+Escape repeat=false { show-hotkey-overlay; }
