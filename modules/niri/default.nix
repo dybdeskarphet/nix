@@ -77,6 +77,24 @@
                   urgent-color "${colors.error_container}"
               }
           }
+
+          animations {
+              window-open {
+                  duration-ms 250
+                  curve "linear"
+                  custom-shader r#"
+          ${builtins.readFile ./shaders/cross-zoom/open.glsl}
+                  "#
+              }
+
+              window-close {
+                  duration-ms 220
+                  curve "linear"
+                  custom-shader r#"
+          ${builtins.readFile ./shaders/cross-zoom/close.glsl}
+                  "#
+              }
+          }
         '';
 
         "niri/src" = {
