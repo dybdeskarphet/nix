@@ -62,7 +62,7 @@
       # dragon-drop
       {
         on = "<C-n>";
-        run = "shell --orphan -- dragon -x -a -T %s";
+        run = "shell --orphan -- dragon-drop -x -a -T %s";
         desc = "Open with dragon (drag-and-drop)";
       }
       {
@@ -70,7 +70,7 @@
           "c"
           "n"
         ];
-        run = "shell --orphan -- dragon -x -a -T %s";
+        run = "shell --orphan -- dragon-drop -x -a -T %s";
         desc = "Open with dragon (drag-and-drop)";
       }
       {
@@ -78,7 +78,7 @@
           "c"
           "N"
         ];
-        run = ''shell --orphan -- cp -r "$(dragon -t -p -x)" .'';
+        run = ''shell --orphan -- cp -r "$(dragon-drop -t -p -x)" .'';
         desc = "Open current directory with dragon as target (drag-and-drop)";
       }
       # compression
