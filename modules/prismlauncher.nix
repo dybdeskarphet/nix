@@ -25,11 +25,14 @@
           app.package = prismPkg;
           flatpak.appId = "org.prismlauncher.PrismLauncher";
 
-          bubblewrap.bind.rw = [
-            (sloth.mkdir "${config.xdg.dataHome}/PrismLauncher")
-            (sloth.mkdir "${config.xdg.configHome}/PrismLauncher")
-            config.xdg.userDirs.download
-          ];
+          bubblewrap = {
+            env.SDL_VIDEO_DRIVER = "wayland";
+            bind.rw = [
+              (sloth.mkdir "${config.xdg.dataHome}/PrismLauncher")
+              (sloth.mkdir "${config.xdg.configHome}/PrismLauncher")
+              config.xdg.userDirs.download
+            ];
+          };
         }
       );
     in
