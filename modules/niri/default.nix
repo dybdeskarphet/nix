@@ -80,7 +80,7 @@
 
           animations {
               window-open {
-                  duration-ms 250
+                  duration-ms 200
                   curve "linear"
                   custom-shader r#"
           ${builtins.readFile ./shaders/cross-zoom/open.glsl}
@@ -88,7 +88,7 @@
               }
 
               window-close {
-                  duration-ms 220
+                  duration-ms 170
                   curve "linear"
                   custom-shader r#"
           ${builtins.readFile ./shaders/cross-zoom/close.glsl}
