@@ -102,11 +102,9 @@ binds {
     Mod+XF86MonBrightnessDown allow-when-locked=true hotkey-overlay-title=null { spawn "lightctl" "set" "0"; }
     XF86AudioMicMute allow-when-locked=true { spawn-sh "volumectl -m -a toggle-mute && pkill -RTMIN+5 waybar"; }
     XF86HomePage allow-when-locked=true { spawn-sh "volumectl -m -a toggle-mute && pkill -RTMIN+5 waybar"; }
-    XF86Calculator { spawn "footclient" "-T" "qalc" "-a" "qalc" "qalc"; }
     XF86Launch4 { spawn-sh "pkill -SIGUSR1 waybar"; }
 
     // TKL Extras
-    Mod+C hotkey-overlay-title="Open the calculator" { spawn "footclient" "-T" "qalc" "-a" "qalc" "qalc"; }
     ISO_Level3_Shift+K allow-when-locked=true { spawn-sh "volumectl -a -m toggle-mute && pkill -RTMIN+5 waybar"; }
     ISO_Level3_Shift+L allow-when-locked=true { spawn "volumectl" "-m" "up"; }
     ISO_Level3_Shift+J allow-when-locked=true { spawn "volumectl" "-m" "down"; }
