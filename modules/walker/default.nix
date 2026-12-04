@@ -13,7 +13,39 @@
     {
       home.packages = [ pkgs.netcat-openbsd ];
 
-      services.elephant.enable = true;
+      services.elephant = {
+        enable = true;
+        settings = {
+          ignored_providers = [
+            "1password"
+            "aptpackages"
+            "archlinuxpkgs"
+            "bitwarden"
+            "bookmarks"
+            "dnfpackages"
+            "files"
+            "niriactions"
+            "nirisessions"
+            "playerctl"
+            "protonpass"
+            "snippets"
+            "todo"
+            "unicode"
+            "websearch"
+            "windows"
+            "wireplumber"
+          ];
+        };
+      };
+
+      xdg.configFile."elephant/providerlist.toml".source =
+        (pkgs.formats.toml { }).generate "providerlist.toml"
+          {
+            hidden = [
+              "desktopapplications"
+              "runner"
+            ];
+          };
 
       services.walker = {
         enable = true;
@@ -41,14 +73,17 @@
 
           providers = {
             default = [
+              "providerlist"
               "desktopapplications"
               "runner"
               "menus"
             ];
             empty = [
+              "providerlist"
               "desktopapplications"
             ];
             ignore_preview = [
+              "providerlist"
               "desktopapplications"
               "runner"
               "menus"
