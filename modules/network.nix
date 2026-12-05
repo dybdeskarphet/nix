@@ -11,7 +11,6 @@
     {
       # Main Initialization & Firewall {{{
       networking = {
-        hostName = lib.mkDefault "nixos";
         useNetworkd = true;
         wireless.iwd = {
           enable = true;

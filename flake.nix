@@ -3,12 +3,7 @@
 {
   description = "Dybdeskarphet NixOS";
 
-  outputs =
-    inputs:
-    inputs.flake-parts.lib.mkFlake {
-      inherit inputs;
-      specialArgs.env = import "${inputs.private}/env.nix";
-    } (inputs.import-tree ./modules);
+  outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
 
   inputs = {
     elephant-community = {
