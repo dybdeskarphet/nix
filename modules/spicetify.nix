@@ -10,13 +10,12 @@
       pkgs,
       config,
       colors,
-      colorHelpers,
+      stripHash,
       sandbox,
       ...
     }:
     let
       spicePkgs = inputs.spicetify-nix.legacyPackages.${pkgs.stdenv.hostPlatform.system};
-      s = colorHelpers.stripHash;
 
       sandboxedSpotify = sandbox.wrap {
         package = config.programs.spicetify.spicedSpotify;
@@ -43,21 +42,21 @@
         theme = spicePkgs.themes.ziro;
 
         customColorScheme = {
-          button = s colors.primary;
-          button-active = s colors.primary;
-          button-disabled = s colors.surface_container_high;
-          card = s colors.surface_container_lowest;
-          main = s colors.surface;
-          misc = s colors.surface;
-          notification = s colors.surface_container_lowest;
-          notification-error = s colors.error;
-          player = s colors.surface;
-          selected-row = s colors.primary;
-          shadow = s colors.on_primary;
-          sidebar = s colors.surface;
-          subtext = s colors.on_surface_variant;
-          tab-active = s colors.primary;
-          text = s colors.on_surface;
+          button = stripHash colors.primary;
+          button-active = stripHash colors.primary;
+          button-disabled = stripHash colors.surface_container_high;
+          card = stripHash colors.surface_container_lowest;
+          main = stripHash colors.surface;
+          misc = stripHash colors.surface;
+          notification = stripHash colors.surface_container_lowest;
+          notification-error = stripHash colors.error;
+          player = stripHash colors.surface;
+          selected-row = stripHash colors.primary;
+          shadow = stripHash colors.on_primary;
+          sidebar = stripHash colors.surface;
+          subtext = stripHash colors.on_surface_variant;
+          tab-active = stripHash colors.primary;
+          text = stripHash colors.on_surface;
         };
       };
 

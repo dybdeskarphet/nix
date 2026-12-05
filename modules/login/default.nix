@@ -5,12 +5,12 @@
       pkgs,
       lib,
       colors,
-      colorHelpers,
+      stripHash,
       username,
       ...
     }:
     let
-      normalColors = map colorHelpers.stripHash [
+      normalColors = map stripHash [
         colors.surface_container
         colors.error
         colors.primary
@@ -21,7 +21,7 @@
         colors.on_surface
       ];
 
-      brightColors = map colorHelpers.stripHash [
+      brightColors = map stripHash [
         colors.outline
         colors.error
         colors.primary

@@ -6,7 +6,7 @@
       lib,
       config,
       colors,
-      colorHelpers,
+      stripHash,
       sandbox,
       ...
     }:
@@ -38,17 +38,17 @@
       };
 
       uoscColors = lib.concatStringsSep "," [
-        "foreground=${colorHelpers.stripHash colors.primary}"
-        "foreground_text=${colorHelpers.stripHash colors.on_primary}"
-        "background=${colorHelpers.stripHash colors.surface}"
-        "background_text=${colorHelpers.stripHash colors.on_surface}"
-        "success=${colorHelpers.stripHash colors.tertiary}"
-        "info=${colorHelpers.stripHash colors.secondary}"
-        "warning=${colorHelpers.stripHash colors.primary_fixed}"
-        "error=${colorHelpers.stripHash colors.error}"
-        "curtain=${colorHelpers.stripHash colors.surface_container}"
-        "match=${colorHelpers.stripHash colors.secondary_fixed_dim}"
-        "heatmap=${colorHelpers.stripHash colors.tertiary_fixed}"
+        "foreground=${stripHash colors.primary}"
+        "foreground_text=${stripHash colors.on_primary}"
+        "background=${stripHash colors.surface}"
+        "background_text=${stripHash colors.on_surface}"
+        "success=${stripHash colors.tertiary}"
+        "info=${stripHash colors.secondary}"
+        "warning=${stripHash colors.primary_fixed}"
+        "error=${stripHash colors.error}"
+        "curtain=${stripHash colors.surface_container}"
+        "match=${stripHash colors.secondary_fixed_dim}"
+        "heatmap=${stripHash colors.tertiary_fixed}"
       ];
     in
     {

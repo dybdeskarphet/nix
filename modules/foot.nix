@@ -4,12 +4,9 @@
     {
       pkgs,
       colors,
-      colorHelpers,
+      stripHash,
       ...
     }:
-    let
-      s = colorHelpers.stripHash;
-    in
     {
       programs.foot = {
         enable = true;
@@ -28,32 +25,32 @@
           };
 
           colors-dark = {
-            foreground = s colors.on_surface;
-            background = s colors.background;
+            foreground = stripHash colors.on_surface;
+            background = stripHash colors.background;
 
-            regular0 = s colors.surface_container_high;
-            regular1 = s colors.red;
-            regular2 = s colors.green;
-            regular3 = s colors.yellow;
-            regular4 = s colors.blue;
-            regular5 = s colors.magenta;
-            regular6 = s colors.cyan;
-            regular7 = s colors.on_surface_variant;
+            regular0 = stripHash colors.surface_container_high;
+            regular1 = stripHash colors.red;
+            regular2 = stripHash colors.green;
+            regular3 = stripHash colors.yellow;
+            regular4 = stripHash colors.blue;
+            regular5 = stripHash colors.magenta;
+            regular6 = stripHash colors.cyan;
+            regular7 = stripHash colors.on_surface_variant;
 
-            bright0 = s colors.outline;
-            bright1 = s colors.red;
-            bright2 = s colors.green;
-            bright3 = s colors.yellow;
-            bright4 = s colors.blue;
-            bright5 = s colors.magenta;
-            bright6 = s colors.cyan;
-            bright7 = s colors.on_background;
+            bright0 = stripHash colors.outline;
+            bright1 = stripHash colors.red;
+            bright2 = stripHash colors.green;
+            bright3 = stripHash colors.yellow;
+            bright4 = stripHash colors.blue;
+            bright5 = stripHash colors.magenta;
+            bright6 = stripHash colors.cyan;
+            bright7 = stripHash colors.on_background;
 
             alpha = 0.90;
             alpha-mode = "matching";
 
-            jump-labels = "${s colors.background} ${s colors.yellow}";
-            urls = s colors.cyan;
+            jump-labels = "${stripHash colors.background} ${stripHash colors.yellow}";
+            urls = stripHash colors.cyan;
           };
           # }}}
 

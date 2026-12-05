@@ -22,7 +22,7 @@
       lib,
       config,
       colors,
-      colorHelpers,
+      stripHash,
       ...
     }:
     {
@@ -69,12 +69,12 @@
 
           layout {
               border {
-                  active-gradient from="#${colorHelpers.stripHash colors.primary}e6" to="#${colorHelpers.stripHash colors.outline}99" angle=45
-                  inactive-color "#${colorHelpers.stripHash colors.outline_variant}cc"
+                  active-gradient from="#${stripHash colors.primary}e6" to="#${stripHash colors.outline}99" angle=45
+                  inactive-color "#${stripHash colors.outline_variant}cc"
                   urgent-color "${colors.error_container}"
               }
               insert-hint {
-                  color "#${colorHelpers.stripHash colors.primary}aa"
+                  color "#${stripHash colors.primary}aa"
               }
           }
 

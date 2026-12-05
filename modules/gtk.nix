@@ -4,11 +4,11 @@
     {
       pkgs,
       colors,
-      colorHelpers,
+      toCssDefineColors,
       ...
     }:
     let
-      gtkCss = colorHelpers.toCssDefineColors {
+      gtkCss = toCssDefineColors {
         accent_color = colors.primary_fixed_dim;
         accent_fg_color = colors.on_primary_fixed;
         accent_bg_color = colors.primary_fixed_dim;

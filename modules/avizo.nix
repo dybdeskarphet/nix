@@ -1,7 +1,7 @@
 { ... }:
 {
   home.avizo =
-    { colors, colorHelpers, ... }:
+    { colors, rgba, ... }:
     {
       services.avizo = {
         enable = true;
@@ -15,9 +15,9 @@
           fade-in = 0.2;
           fade-out = 0.3;
 
-          background = colorHelpers.hexToRgba 0.8 colors.primary;
-          border-color = colorHelpers.hexToRgba 0.8 colors.outline;
-          bar-fg-color = colorHelpers.hexToRgba 0.8 colors.background;
+          background = rgba 0.8 colors.primary;
+          border-color = rgba 0.8 colors.outline;
+          bar-fg-color = rgba 0.8 colors.background;
         };
       };
     };

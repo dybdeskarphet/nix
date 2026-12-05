@@ -14,13 +14,13 @@
     {
       pkgs,
       colors,
-      colorHelpers,
+      hexToRgb,
       osConfig,
       lib,
       ...
     }:
     let
-      rgb = colorHelpers.hexToRgb colors.source_color;
+      rgb = hexToRgb colors.source_color;
       openrazerColor =
         pkgs.writers.writePython3 "openrazer-color"
           {

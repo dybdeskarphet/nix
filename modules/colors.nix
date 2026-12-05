@@ -60,14 +60,12 @@ let
         b = byte 4;
       };
 
-    hexToRgba =
+    rgba =
       alpha: hex:
       let
         rgb = hexToRgb hex;
       in
       "rgba(${toString rgb.r}, ${toString rgb.g}, ${toString rgb.b}, ${toString alpha})";
-
-    rgba = hexToRgba;
 
     toCssDefineColors =
       palette:

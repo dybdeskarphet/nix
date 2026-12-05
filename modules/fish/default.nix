@@ -17,13 +17,13 @@
       pkgs,
       lib,
       colors,
-      colorHelpers,
+      hexToRgb,
       osConfig,
       config,
       ...
     }:
     let
-      primaryRgb = colorHelpers.hexToRgb colors.primary;
+      primaryRgb = hexToRgb colors.primary;
       primaryRgbSeq = "${toString primaryRgb.r};${toString primaryRgb.g};${toString primaryRgb.b}";
     in
     {
