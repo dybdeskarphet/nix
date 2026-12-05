@@ -4,6 +4,7 @@
     "${inputs.private}/hardware-configuration.nix"
   ];
 
+  system.stateVersion = "25.11";
   networking.hostName = "v15g3aba";
 
   hardware.cpu.amd.updateMicrocode = true;

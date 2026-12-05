@@ -6,7 +6,6 @@
       lib,
       config,
       osConfig,
-      warn,
       ...
     }:
     let
@@ -40,7 +39,9 @@
       };
     in
     {
-      warnings = warn hasTabletCamDeps "services.avahi & v4l2loopback";
+      warnings = lib.optional (
+        !hasTabletCamDeps
+      ) "scrcpy: services.avahi & v4l2loopback is disabled, skipping integration";
 
       home.packages = [
         scrcpyPkg

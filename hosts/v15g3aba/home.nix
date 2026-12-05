@@ -7,6 +7,7 @@ let
   };
 in
 {
+  home.stateVersion = "25.11";
   home.sessionVariables = tabletCamVars;
   systemd.user.sessionVariables = tabletCamVars;
 

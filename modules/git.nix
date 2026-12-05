@@ -6,14 +6,15 @@
       env,
       lib,
       colors,
-      warn,
       ...
     }:
     let
       allowedSigners = env.git.allowedSigners or [ ];
     in
     {
-      warnings = warn allowedSigners "env.git.allowedSigners";
+      warnings = lib.optional (
+        allowedSigners == [ ]
+      ) "git: env.git.allowedSigners is disabled, skipping integration";
       # Git Settings {{{
       programs.git = {
         enable = true;
