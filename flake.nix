@@ -6,6 +6,10 @@
     nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-25.11";
     nixpkgs-small.url = "github:NixOS/nixpkgs/nixos-unstable-small";
     import-tree.url = "github:vic/import-tree";
+    elephant-community = {
+      url = "github:abenz1267/elephant-community";
+      flake = false;
+    };
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs";
@@ -40,6 +44,18 @@
     };
     private = {
       url = "git+ssh://git@github.com/dybdeskarphet/nix-private";
+      flake = false;
+    };
+    photogimp = {
+      url = "github:Diolinux/PhotoGIMP";
+      flake = false;
+    };
+    yazi-plugins = {
+      url = "github:dybdeskarphet/yazi-plugins";
+      flake = false;
+    };
+    yazi-djvu = {
+      url = "github:Shallow-Seek/djvu-view.yazi";
       flake = false;
     };
   };

@@ -4,18 +4,11 @@
     {
       pkgs,
       lib,
+      inputs,
       config,
       colors,
       ...
     }:
-    let
-      myPlugins = pkgs.fetchFromGitHub {
-        owner = "dybdeskarphet";
-        repo = "yazi-plugins";
-        rev = "1c5e441085c8c8ea2168a29c94363c6f7938edb2";
-        hash = "sha256-wVp8xLhHmVgBi8pEHQJlPefLlnd1j5CJNWeoV/xEeCc=";
-      };
-    in
     {
       programs.yazi = {
         enable = true;
@@ -37,9 +30,9 @@
         theme = import ./_theme.nix { inherit colors; };
 
         plugins = {
-          rnote = "${myPlugins}/rnote.yazi";
-          svgz = "${myPlugins}/svgz.yazi";
-          toggle-ratio = "${myPlugins}/toggle-ratio.yazi";
+          rnote = "${inputs.yazi-plugins}/rnote.yazi";
+          svgz = "${inputs.yazi-plugins}/svgz.yazi";
+          toggle-ratio = "${inputs.yazi-plugins}/toggle-ratio.yazi";
           smart-enter = pkgs.yaziPlugins.smart-enter;
           recycle-bin = pkgs.yaziPlugins.recycle-bin;
           toggle-pane = pkgs.yaziPlugins.toggle-pane;
@@ -50,12 +43,7 @@
             package = pkgs.yaziPlugins.git;
             setup = true;
           };
-          djvu = pkgs.fetchFromGitHub {
-            owner = "Shallow-Seek";
-            repo = "djvu-view.yazi";
-            rev = "f218aa6870dba2eb8f26cf7675be125a502aac50";
-            hash = "sha256-isg1Pd7u3m+TjsPjEWRljTUvybaOJZuspaHUxJig6qw=";
-          };
+          djvu = inputs.yazi-djvu;
         };
 
         extraPackages = with pkgs; [

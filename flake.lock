@@ -29,6 +29,22 @@
         "type": "github"
       }
     },
+    "elephant-community": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1770903681,
+        "narHash": "sha256-43a6bo+/bpvkQ1FCGe/eUEzzVIyroQE8BfE0NI1VNEk=",
+        "owner": "abenz1267",
+        "repo": "elephant-community",
+        "rev": "837033a5c0715af4d96b262bb4414a20e9e1981b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "abenz1267",
+        "repo": "elephant-community",
+        "type": "github"
+      }
+    },
     "flake-parts": {
       "inputs": {
         "nixpkgs-lib": [
@@ -281,6 +297,22 @@
         "type": "github"
       }
     },
+    "photogimp": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1792894202,
+        "narHash": "sha256-JjK9W59xauzjl88aN1666gCJwUbKurrddFt9rGSMONQ=",
+        "owner": "Diolinux",
+        "repo": "PhotoGIMP",
+        "rev": "fc61a8f4518eaf18659b749e9464ff32b6607739",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Diolinux",
+        "repo": "PhotoGIMP",
+        "type": "github"
+      }
+    },
     "private": {
       "flake": false,
       "locked": {
@@ -299,6 +331,7 @@
     },
     "root": {
       "inputs": {
+        "elephant-community": "elephant-community",
         "flake-parts": "flake-parts",
         "home-manager": "home-manager",
         "import-tree": "import-tree",
@@ -309,9 +342,12 @@
         "nixpkgs": "nixpkgs",
         "nixpkgs-small": "nixpkgs-small",
         "nixpkgs-stable": "nixpkgs-stable",
+        "photogimp": "photogimp",
         "private": "private",
         "sops-nix": "sops-nix",
-        "spicetify-nix": "spicetify-nix"
+        "spicetify-nix": "spicetify-nix",
+        "yazi-djvu": "yazi-djvu",
+        "yazi-plugins": "yazi-plugins"
       }
     },
     "sops-nix": {
@@ -382,6 +418,38 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default",
+        "type": "github"
+      }
+    },
+    "yazi-djvu": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1769055995,
+        "narHash": "sha256-isg1Pd7u3m+TjsPjEWRljTUvybaOJZuspaHUxJig6qw=",
+        "owner": "Shallow-Seek",
+        "repo": "djvu-view.yazi",
+        "rev": "f218aa6870dba2eb8f26cf7675be125a502aac50",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Shallow-Seek",
+        "repo": "djvu-view.yazi",
+        "type": "github"
+      }
+    },
+    "yazi-plugins": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1788903535,
+        "narHash": "sha256-wVp8xLhHmVgBi8pEHQJlPefLlnd1j5CJNWeoV/xEeCc=",
+        "owner": "dybdeskarphet",
+        "repo": "yazi-plugins",
+        "rev": "1c5e441085c8c8ea2168a29c94363c6f7938edb2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "dybdeskarphet",
+        "repo": "yazi-plugins",
         "type": "github"
       }
     }
