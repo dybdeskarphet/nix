@@ -17,26 +17,20 @@
       ];
 
       # Sandbox {{{
-      sandboxedRnote = sandbox.wrap (
-        { sloth, ... }:
-        {
-          imports = [ sandbox.offline ];
-
-          app = {
-            package = pkgs.rnote;
-            binPath = "bin/rnote";
-          };
-          flatpak.appId = "com.github.flxzt.rnote";
-
-          bubblewrap.bind.rw = [
-            (sloth.mkdir "${config.xdg.configHome}/rnote")
-            (sloth.mkdir "${config.xdg.dataHome}/rnote")
-            config.xdg.userDirs.documents
-            config.xdg.userDirs.download
-            config.xdg.userDirs.pictures
-          ];
-        }
-      );
+      sandboxedRnote = sandbox.wrap {
+        package = pkgs.rnote;
+        appId = "com.github.flxzt.rnote";
+        binPath = "bin/rnote";
+        mkdir = [
+          "${config.xdg.configHome}/rnote"
+          "${config.xdg.dataHome}/rnote"
+        ];
+        rw = [
+          config.xdg.userDirs.documents
+          config.xdg.userDirs.download
+          config.xdg.userDirs.pictures
+        ];
+      };
       # }}}
     in
     {

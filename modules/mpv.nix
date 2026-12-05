@@ -19,34 +19,23 @@
         ];
       };
 
-      sandboxedMpv = sandbox.wrap (
-        { sloth, ... }:
-        {
-          imports = [
-            sandbox.media
-            sandbox.caps.net
-          ];
-
-          app.package = mpvWithScripts;
-          flatpak.appId = "io.mpv.Mpv";
-
-          dbus.policies."org.mpris.MediaPlayer2.mpv.*" = "own";
-
-          bubblewrap.bind = {
-            ro = [
-              "${config.xdg.configHome}/mpv"
-              "${config.xdg.configHome}/yt-dlp"
-              config.xdg.userDirs.videos
-              config.xdg.userDirs.music
-              config.xdg.userDirs.pictures
-              config.xdg.userDirs.download
-            ];
-            rw = [
-              (sloth.mkdir "${config.xdg.stateHome}/mpv")
-            ];
-          };
-        }
-      );
+      sandboxedMpv = sandbox.wrap {
+        package = mpvWithScripts;
+        appId = "io.mpv.Mpv";
+        net = true;
+        audio = true;
+        mpris = true;
+        dbusPolicies."org.mpris.MediaPlayer2.mpv.*" = "own";
+        ro = [
+          "${config.xdg.configHome}/mpv"
+          "${config.xdg.configHome}/yt-dlp"
+          config.xdg.userDirs.videos
+          config.xdg.userDirs.music
+          config.xdg.userDirs.pictures
+          config.xdg.userDirs.download
+        ];
+        mkdir = [ "${config.xdg.stateHome}/mpv" ];
+      };
 
       uoscColors = lib.concatStringsSep "," [
         "foreground=${colorHelpers.stripHash colors.primary}"

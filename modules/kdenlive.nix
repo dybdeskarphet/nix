@@ -8,26 +8,20 @@
       ...
     }:
     let
-      sandboxedKdenlive = sandbox.wrap (
-        { sloth, ... }:
-        {
-          imports = [
-            sandbox.media
-            sandbox.caps.isolatedConfig
-          ];
-
-          app.package = pkgs.kdePackages.kdenlive;
-          flatpak.appId = "org.kde.kdenlive";
-
-          bubblewrap.bind.rw = [
-            (sloth.mkdir "${config.xdg.dataHome}/kdenlive")
-            config.xdg.userDirs.videos
-            config.xdg.userDirs.music
-            config.xdg.userDirs.pictures
-            config.xdg.userDirs.download
-          ];
-        }
-      );
+      sandboxedKdenlive = sandbox.wrap {
+        package = pkgs.kdePackages.kdenlive;
+        appId = "org.kde.kdenlive";
+        audio = true;
+        mpris = true;
+        isolatedConfig = true;
+        mkdir = [ "${config.xdg.dataHome}/kdenlive" ];
+        rw = [
+          config.xdg.userDirs.videos
+          config.xdg.userDirs.music
+          config.xdg.userDirs.pictures
+          config.xdg.userDirs.download
+        ];
+      };
     in
     {
       home.packages = [ sandboxedKdenlive ];

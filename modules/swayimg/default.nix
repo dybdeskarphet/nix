@@ -13,13 +13,10 @@
       programs.swayimg = {
         enable = true;
         package = sandbox.wrap {
-          imports = [ sandbox.offline ];
-
-          app.package = pkgs.swayimg;
-          flatpak.appId = "org.swayimg.swayimg";
-          dbus.enable = false;
-
-          bubblewrap.bind.ro = [
+          package = pkgs.swayimg;
+          appId = "org.swayimg.swayimg";
+          dbus = false;
+          ro = [
             "${config.xdg.configHome}/swayimg"
             config.xdg.userDirs.pictures
             config.xdg.userDirs.download

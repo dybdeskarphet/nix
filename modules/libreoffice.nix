@@ -10,23 +10,14 @@
     }:
     let
       libreofficePak = sandbox.mk {
-        config =
-          { sloth, ... }:
-          {
-            imports = [ sandbox.offline ];
-
-            app.package = pkgs.libreoffice;
-            flatpak.appId = "org.libreoffice.LibreOffice";
-
-            bubblewrap = {
-              env.SAL_USE_VCLPLUGIN = "gtk3";
-              bind.rw = [
-                (sloth.mkdir "${config.xdg.configHome}/libreoffice")
-                config.xdg.userDirs.documents
-                config.xdg.userDirs.download
-              ];
-            };
-          };
+        package = pkgs.libreoffice;
+        appId = "org.libreoffice.LibreOffice";
+        env.SAL_USE_VCLPLUGIN = "gtk3";
+        mkdir = [ "${config.xdg.configHome}/libreoffice" ];
+        rw = [
+          config.xdg.userDirs.documents
+          config.xdg.userDirs.download
+        ];
       };
 
       # Work around nixpak's config.env symlink rewriting breaking libreoffice's

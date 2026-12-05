@@ -17,24 +17,19 @@
         ];
       };
 
-      sandboxedPrism = sandbox.wrap (
-        { sloth, ... }:
-        {
-          imports = [ sandbox.gaming ];
-
-          app.package = prismPkg;
-          flatpak.appId = "org.prismlauncher.PrismLauncher";
-
-          bubblewrap = {
-            env.SDL_VIDEO_DRIVER = "wayland";
-            bind.rw = [
-              (sloth.mkdir "${config.xdg.dataHome}/PrismLauncher")
-              (sloth.mkdir "${config.xdg.configHome}/PrismLauncher")
-              config.xdg.userDirs.download
-            ];
-          };
-        }
-      );
+      sandboxedPrism = sandbox.wrap {
+        package = prismPkg;
+        appId = "org.prismlauncher.PrismLauncher";
+        net = true;
+        audio = true;
+        x11 = true;
+        env.SDL_VIDEO_DRIVER = "wayland";
+        mkdir = [
+          "${config.xdg.dataHome}/PrismLauncher"
+          "${config.xdg.configHome}/PrismLauncher"
+        ];
+        rw = [ config.xdg.userDirs.download ];
+      };
     in
     {
       home.packages = [ sandboxedPrism ];

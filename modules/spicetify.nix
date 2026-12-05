@@ -13,31 +13,18 @@
       spicePkgs = inputs.spicetify-nix.legacyPackages.${pkgs.stdenv.hostPlatform.system};
       s = colorHelpers.stripHash;
 
-      sandboxedSpotify = sandbox.wrap (
-        { sloth, ... }:
-        {
-          imports = [
-            sandbox.media
-            sandbox.caps.net
-            sandbox.caps.x11
-            sandbox.caps.notify
-          ];
-
-          app.package = config.programs.spicetify.spicedSpotify;
-          flatpak.appId = "com.spotify.Client";
-
-          dbus.policies."org.mpris.MediaPlayer2.spotify" = "own";
-
-          bubblewrap.bind = {
-            rw = [
-              (sloth.mkdir "${config.xdg.configHome}/spotify")
-            ];
-            ro = [
-              config.xdg.userDirs.music
-            ];
-          };
-        }
-      );
+      sandboxedSpotify = sandbox.wrap {
+        package = config.programs.spicetify.spicedSpotify;
+        appId = "com.spotify.Client";
+        net = true;
+        audio = true;
+        mpris = true;
+        x11 = true;
+        notify = true;
+        dbusPolicies."org.mpris.MediaPlayer2.spotify" = "own";
+        mkdir = [ "${config.xdg.configHome}/spotify" ];
+        ro = [ config.xdg.userDirs.music ];
+      };
     in
     {
       imports = [

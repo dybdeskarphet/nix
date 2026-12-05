@@ -29,32 +29,20 @@
         '';
       };
 
-      sandboxedWrite = sandbox.wrap (
-        { sloth, ... }:
-        {
-          imports = [
-            sandbox.offline
-            sandbox.caps.x11
-          ];
-
-          app = {
-            package = writePkg;
-            binPath = "bin/Write";
-            extraEntrypoints = [ "/bin/write_stylus" ];
-          };
-          flatpak.appId = "com.styluslabs.Write";
-
-          bubblewrap = {
-            env.SDL_VIDEODRIVER = "x11";
-            bind.rw = [
-              (sloth.mkdir "${config.xdg.configHome}/styluslabs")
-              config.xdg.userDirs.documents
-              config.xdg.userDirs.download
-              config.xdg.userDirs.pictures
-            ];
-          };
-        }
-      );
+      sandboxedWrite = sandbox.wrap {
+        package = writePkg;
+        appId = "com.styluslabs.Write";
+        binPath = "bin/Write";
+        extraEntrypoints = [ "/bin/write_stylus" ];
+        x11 = true;
+        env.SDL_VIDEODRIVER = "x11";
+        mkdir = [ "${config.xdg.configHome}/styluslabs" ];
+        rw = [
+          config.xdg.userDirs.documents
+          config.xdg.userDirs.download
+          config.xdg.userDirs.pictures
+        ];
+      };
     in
     {
       home.packages = [ sandboxedWrite ];

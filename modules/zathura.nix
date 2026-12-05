@@ -15,26 +15,16 @@
         enable = true;
 
         # Sandbox {{{
-        package = sandbox.wrap (
-          { sloth, ... }:
-          {
-            imports = [ sandbox.offline ];
-
-            app.package = pkgs.zathura;
-            flatpak.appId = "org.pwmt.zathura";
-
-            bubblewrap.bind = {
-              ro = [
-                "${config.xdg.configHome}/zathura"
-                config.xdg.userDirs.documents
-              ];
-              rw = [
-                (sloth.mkdir "${config.xdg.dataHome}/zathura")
-                config.xdg.userDirs.download
-              ];
-            };
-          }
-        );
+        package = sandbox.wrap {
+          package = pkgs.zathura;
+          appId = "org.pwmt.zathura";
+          ro = [
+            "${config.xdg.configHome}/zathura"
+            config.xdg.userDirs.documents
+          ];
+          mkdir = [ "${config.xdg.dataHome}/zathura" ];
+          rw = [ config.xdg.userDirs.download ];
+        };
         # }}}
 
         # Options & Colors {{{

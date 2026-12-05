@@ -10,27 +10,19 @@
       ...
     }:
     let
-      sandboxedGimp = sandbox.wrap (
-        { sloth, ... }:
-        {
-          imports = [ sandbox.offline ];
-
-          app = {
-            package = pkgs.gimp;
-            extraEntrypoints = [
-              "/bin/gimp-3.2"
-              "/bin/gimp-3"
-            ];
-          };
-          flatpak.appId = "org.gimp.GIMP";
-
-          bubblewrap.bind.rw = [
-            (sloth.mkdir "${config.xdg.configHome}/GIMP")
-            config.xdg.userDirs.pictures
-            config.xdg.userDirs.download
-          ];
-        }
-      );
+      sandboxedGimp = sandbox.wrap {
+        package = pkgs.gimp;
+        appId = "org.gimp.GIMP";
+        extraEntrypoints = [
+          "/bin/gimp-3.2"
+          "/bin/gimp-3"
+        ];
+        mkdir = [ "${config.xdg.configHome}/GIMP" ];
+        rw = [
+          config.xdg.userDirs.pictures
+          config.xdg.userDirs.download
+        ];
+      };
     in
     {
       home.packages = [

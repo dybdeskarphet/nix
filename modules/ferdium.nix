@@ -22,25 +22,30 @@
         '';
       };
 
-      sandboxedFerdium = sandbox.wrap (
-        { sloth, ... }:
-        {
-          imports = [ sandbox.comms ];
-
-          app.package = ferdiumPkg;
-          flatpak.appId = "org.ferdium.Ferdium";
-
-          bubblewrap = {
-            env.TMPDIR = sloth.concat' sloth.runtimeDir "/app/org.ferdium.Ferdium";
-            bind.rw = [
-              (sloth.mkdir (sloth.concat' sloth.runtimeDir "/app/org.ferdium.Ferdium"))
-              (sloth.mkdir "${config.xdg.configHome}/Ferdium")
-              config.xdg.userDirs.download
-              config.xdg.userDirs.pictures
-            ];
+      sandboxedFerdium = sandbox.wrap {
+        package = ferdiumPkg;
+        appId = "org.ferdium.Ferdium";
+        net = true;
+        audio = true;
+        x11 = true;
+        notify = true;
+        tray = true;
+        mkdir = [ "${config.xdg.configHome}/Ferdium" ];
+        rw = [
+          config.xdg.userDirs.download
+          config.xdg.userDirs.pictures
+        ];
+        extra =
+          { sloth, ... }:
+          {
+            bubblewrap = {
+              env.TMPDIR = sloth.concat' sloth.runtimeDir "/app/org.ferdium.Ferdium";
+              bind.rw = [
+                (sloth.mkdir (sloth.concat' sloth.runtimeDir "/app/org.ferdium.Ferdium"))
+              ];
+            };
           };
-        }
-      );
+      };
     in
     {
       home.packages = [ sandboxedFerdium ];
