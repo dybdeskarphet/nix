@@ -92,8 +92,36 @@
 
           placeholders = {
             default = {
-              input = "Search...";
+              input = "Open...";
               list = "No results";
+            };
+            bluetooth = {
+              input = "Bluetooth...";
+              list = "No devices";
+            };
+            calc = {
+              input = "Calculate...";
+              list = "No results";
+            };
+            clipboard = {
+              input = "Clipboard...";
+              list = "Empty clipboard";
+            };
+            symbols = {
+              input = "Emojis...";
+              list = "No symbols";
+            };
+            providerlist = {
+              input = "Providers...";
+              list = "No providers";
+            };
+            runner = {
+              input = "Run...";
+              list = "No commands";
+            };
+            desktopapplications = {
+              input = "Applications...";
+              list = "No applications";
             };
           };
         };
