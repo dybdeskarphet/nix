@@ -73,7 +73,7 @@
           }
         ];
 
-        open.prepend_rules = lib.mkBefore [
+        open.prepend_rules = [
           {
             mime = "image/{xcf,adobe.photoshop}";
             use = "open_gimp";

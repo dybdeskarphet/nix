@@ -163,19 +163,15 @@
           }
         ];
 
-        open.prepend_rules = lib.mkMerge [
-          (lib.mkBefore [
-            {
-              mime = "image/djvu";
-              use = "open_document";
-            }
-          ])
-          [
-            {
-              mime = "application/{epub,epub+zip}";
-              use = "open_document";
-            }
-          ]
+        open.prepend_rules = [
+          {
+            mime = "image/djvu";
+            use = "open_document";
+          }
+          {
+            mime = "application/{epub,epub+zip}";
+            use = "open_document";
+          }
         ];
       };
     };

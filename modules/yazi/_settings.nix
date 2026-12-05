@@ -56,41 +56,43 @@ in
 
   # Open Rules {{{
   open = {
-    prepend_rules = [
-      {
-        mime = "{trash/**,folder/trash}";
-        use = [
-          "open"
-          "trash"
-        ];
-      }
-      {
-        mime = "application/wine-extension-ini";
-        use = "edit";
-      }
-      {
-        mime = "text/csv";
-        use = csvOpeners;
-      }
-    ]
-    ++ lib.optionals (imageOpeners != [ ]) [
-      {
-        mime = "image/*";
-        use = imageOpeners;
-      }
-    ]
-    ++ lib.optionals (pdfOpeners != [ ]) [
-      {
-        mime = "application/pdf";
-        use = pdfOpeners;
-      }
-    ];
+    prepend_rules = lib.mkAfter (
+      [
+        {
+          mime = "{trash/**,folder/trash}";
+          use = [
+            "open"
+            "trash"
+          ];
+        }
+        {
+          mime = "application/wine-extension-ini";
+          use = "edit";
+        }
+        {
+          mime = "text/csv";
+          use = csvOpeners;
+        }
+      ]
+      ++ lib.optionals (imageOpeners != [ ]) [
+        {
+          mime = "image/*";
+          use = imageOpeners;
+        }
+      ]
+      ++ lib.optionals (pdfOpeners != [ ]) [
+        {
+          mime = "application/pdf";
+          use = pdfOpeners;
+        }
+      ]
+    );
   };
   # }}}
 
   # Previewers {{{
   plugin = {
-    prepend_previewers = [
+    prepend_previewers = lib.mkAfter [
       {
         url = "*.rnote";
         run = "rnote";
