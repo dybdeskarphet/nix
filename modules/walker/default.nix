@@ -198,8 +198,7 @@
               border-radius: 5px;
             }
 
-            child:selected .item-box,
-            row:selected .item-box {
+            child:selected .item-box {
               background-color: ${rgba 0.1 colors.on_surface};
               border: 1px solid ${rgba 0.6 colors.outline_variant};
               color: ${colors.primary};
@@ -212,6 +211,28 @@
 
             .item-image-text {
               font-size: 15pt;
+            }
+
+            .preview {
+              padding: 12px;
+              border-left: 1px solid ${rgba 0.4 colors.outline_variant};
+              color: ${colors.on_surface};
+            }
+
+            .preview .large-icons {
+              -gtk-icon-size: 64px;
+            }
+
+            .bluetooth.disconnected {
+              opacity: 0.5;
+            }
+
+            .calc .item-text {
+              font-size: 18pt;
+            }
+
+            .symbols .item-image {
+              font-size: 20pt;
             }
 
             .error {
