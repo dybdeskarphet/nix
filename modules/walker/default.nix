@@ -3,13 +3,11 @@
   home.walker =
     {
       pkgs,
+      inputs,
       colors,
-      colorHelpers,
+      rgba,
       ...
     }:
-    let
-      rgba = colorHelpers.hexToRgba;
-    in
     {
       home.packages = [ pkgs.netcat-openbsd ];
 
@@ -38,14 +36,18 @@
         };
       };
 
-      xdg.configFile."elephant/providerlist.toml".source =
-        (pkgs.formats.toml { }).generate "providerlist.toml"
-          {
-            hidden = [
-              "desktopapplications"
-              "runner"
-            ];
-          };
+      xdg.configFile = {
+        "elephant/providerlist.toml".source =
+          (pkgs.formats.toml { }).generate "providerlist.toml"
+            {
+              hidden = [
+                "desktopapplications"
+                "runner"
+              ];
+            };
+        "elephant/menus/bookmarks.lua".source = "${inputs.elephant-community}/bookmarks/bookmarks.lua";
+        "elephant/menus/nerdfont-icons.lua".source = "${inputs.elephant-community}/nerdfont-icons/nerdfont-icons.lua";
+      };
 
       services.walker = {
         enable = true;
@@ -122,6 +124,14 @@
             desktopapplications = {
               input = "Applications...";
               list = "No applications";
+            };
+            "menus:bookmarks" = {
+              input = "Bookmarks...";
+              list = "No bookmarks";
+            };
+            "menus:nerdfont" = {
+              input = "Nerd Font Icons...";
+              list = "No icons";
             };
           };
         };

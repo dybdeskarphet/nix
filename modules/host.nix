@@ -63,7 +63,7 @@ let
     else
       mod;
 
-  sharedArgs = {
+  sharedArgs = colorHelpers // {
     inherit
       inputs
       env
@@ -72,6 +72,7 @@ let
       pkgs-stable
       pkgs-small
       ;
+    rgba = colorHelpers.hexToRgba;
     require = mkRequire "unknown";
     warn = mkWarn "unknown";
   };
