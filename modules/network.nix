@@ -69,11 +69,20 @@
       };
       # }}}
 
-      # Wi-Fi Powersave & RFKill {{{
-      services.udev.extraRules = ''
-        ACTION=="add", SUBSYSTEM=="net", KERNEL=="wl*", RUN+="${pkgs.iw}/bin/iw dev %k set power_save off"
-        ACTION=="add", SUBSYSTEM=="rfkill", ATTR{type}=="wlan", RUN+="${pkgs.util-linux}/bin/rfkill unblock wlan"
-      '';
+      # RFKill {{{
+      systemd.services.rfkill-unblock = {
+        description = "Unblock wireless devices on boot";
+        wantedBy = [ "network-pre.target" ];
+        before = [
+          "network-pre.target"
+          "iwd.service"
+          "bluetooth.service"
+        ];
+        serviceConfig = {
+          Type = "oneshot";
+          ExecStart = "${pkgs.util-linux}/bin/rfkill unblock all";
+        };
+      };
       # }}}
 
       # systemd-resolved {{{
