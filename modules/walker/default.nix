@@ -1,5 +1,10 @@
 { ... }:
 {
+  flake-file.inputs.elephant-community = {
+    url = "github:abenz1267/elephant-community";
+    flake = false;
+  };
+
   home.walker =
     {
       pkgs,

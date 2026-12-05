@@ -1,5 +1,10 @@
 { ... }:
 {
+  flake-file.inputs.photogimp = {
+    url = "github:Diolinux/PhotoGIMP";
+    flake = false;
+  };
+
   home.gimp =
     {
       pkgs,

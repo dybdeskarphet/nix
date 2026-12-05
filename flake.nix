@@ -1,15 +1,21 @@
+# DO-NOT-EDIT. This file was auto-generated using github:denful/flake-file.
+# Use `nix run .#write-flake` to regenerate it.
 {
   description = "Dybdeskarphet NixOS";
 
+  outputs =
+    inputs:
+    inputs.flake-parts.lib.mkFlake {
+      inherit inputs;
+      specialArgs.env = import "${inputs.private}/env.nix";
+    } (inputs.import-tree ./modules);
+
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-25.11";
-    nixpkgs-small.url = "github:NixOS/nixpkgs/nixos-unstable-small";
-    import-tree.url = "github:vic/import-tree";
     elephant-community = {
       url = "github:abenz1267/elephant-community";
       flake = false;
     };
+    flake-file.url = "github:vic/flake-file";
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs";
@@ -18,6 +24,7 @@
       url = "github:nix-community/home-manager/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    import-tree.url = "github:vic/import-tree";
     llm-agents = {
       url = "github:numtide/llm-agents.nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -34,41 +41,32 @@
       url = "github:nixpak/nixpak";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    spicetify-nix = {
-      url = "github:Gerg-L/spicetify-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    sops-nix = {
-      url = "github:Mic92/sops-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs-small.url = "github:NixOS/nixpkgs/nixos-unstable-small";
+    nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-25.11";
+    photogimp = {
+      url = "github:Diolinux/PhotoGIMP";
+      flake = false;
     };
     private = {
       url = "git+ssh://git@github.com/dybdeskarphet/nix-private";
       flake = false;
     };
-    photogimp = {
-      url = "github:Diolinux/PhotoGIMP";
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    spicetify-nix = {
+      url = "github:Gerg-L/spicetify-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    yazi-djvu = {
+      url = "github:Shallow-Seek/djvu-view.yazi";
       flake = false;
     };
     yazi-plugins = {
       url = "github:dybdeskarphet/yazi-plugins";
       flake = false;
     };
-    yazi-djvu = {
-      url = "github:Shallow-Seek/djvu-view.yazi";
-      flake = false;
-    };
   };
-
-  outputs =
-    inputs:
-    inputs.flake-parts.lib.mkFlake { inherit inputs; } {
-      imports = [
-        inputs.flake-parts.flakeModules.modules
-        (inputs.nixpkgs.lib.mkAliasOptionModule [ "nixos" ] [ "flake" "modules" "nixos" ])
-        (inputs.nixpkgs.lib.mkAliasOptionModule [ "home" ] [ "flake" "modules" "homeManager" ])
-        (inputs.import-tree ./modules)
-      ];
-      systems = [ "x86_64-linux" ];
-    };
 }

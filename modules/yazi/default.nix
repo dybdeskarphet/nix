@@ -1,5 +1,16 @@
 { ... }:
 {
+  flake-file.inputs = {
+    yazi-plugins = {
+      url = "github:dybdeskarphet/yazi-plugins";
+      flake = false;
+    };
+    yazi-djvu = {
+      url = "github:Shallow-Seek/djvu-view.yazi";
+      flake = false;
+    };
+  };
+
   home.yazi =
     {
       pkgs,

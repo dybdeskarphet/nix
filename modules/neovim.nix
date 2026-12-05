@@ -1,10 +1,18 @@
 { inputs, ... }:
 {
+  flake-file.inputs.neovim-config = {
+    url = "github:dybdeskarphet/neovim-config";
+    flake = false;
+  };
+
   nixos.neovim =
-    { config, require, ... }:
+    { config, ... }:
     {
       assertions = [
-        (require config.programs.nix-ld.enable "programs.nix-ld.enable")
+        {
+          assertion = config.programs.nix-ld.enable;
+          message = "neovim needs programs.nix-ld.enable to be enabled";
+        }
       ];
 
       programs.neovim = {

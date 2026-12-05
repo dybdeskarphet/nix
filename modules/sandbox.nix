@@ -1,5 +1,10 @@
 { inputs, ... }:
 {
+  flake-file.inputs.nixpak = {
+    url = "github:nixpak/nixpak";
+    inputs.nixpkgs.follows = "nixpkgs";
+  };
+
   home.sandbox =
     {
       pkgs,
