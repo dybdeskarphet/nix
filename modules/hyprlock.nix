@@ -120,7 +120,7 @@
             }
             {
               monitor = "";
-              text = ''"First a warning, musical;\nthen the hour, irrevocable.\nThe leaden circles dissolved in the air."\n— Virginia Woolf, Mrs. Dalloway'';
+              text = ''cmd[] printf '"First a warning, musical;\nthen the hour, irrevocable.\nThe leaden circles dissolved in the air."\n— Virginia Woolf, Mrs. Dalloway' '';
               color = colorHelpers.rgba 0.65 colors.on_surface;
               text_align = "center";
               font_size = 14;
