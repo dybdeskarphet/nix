@@ -209,11 +209,11 @@
     "neovim-config": {
       "flake": false,
       "locked": {
-        "lastModified": 1795378849,
-        "narHash": "sha256-38QIRGF113ReXolnh2u31j/ktUkZxMD97C205QcaVkk=",
+        "lastModified": 1796588726,
+        "narHash": "sha256-t/ITrzbwS3UZ+mr6hRiCNqZQ29PL+xuM7owNucQy0G0=",
         "owner": "dybdeskarphet",
         "repo": "neovim-config",
-        "rev": "133f867f5ba6f76c663ac5c20c7e30bc2223d882",
+        "rev": "4d85a3ec531d0dad171a195e88e4f287a29b0490",
         "type": "github"
       },
       "original": {
