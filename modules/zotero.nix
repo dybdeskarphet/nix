@@ -10,7 +10,7 @@
     }:
     {
       home.packages = [
-        (config.lib.sandbox.wrap (
+        (config.sandbox.wrap (
           { sloth, ... }:
           {
             app.package = pkgs-stable.zotero;

@@ -98,13 +98,17 @@
         };
     in
     {
-      lib.sandbox.wrap =
-        mod:
-        (mkNixPak {
-          config.imports = [
-            base
-            mod
-          ];
-        }).config.env;
+      options.sandbox.wrap = lib.mkOption {
+        type = lib.types.functionTo lib.types.package;
+        default =
+          mod:
+          (mkNixPak {
+            config.imports = [
+              base
+              mod
+            ];
+          }).config.env;
+        readOnly = true;
+      };
     };
 }

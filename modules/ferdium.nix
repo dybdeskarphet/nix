@@ -23,7 +23,7 @@
     in
     {
       home.packages = [
-        (config.lib.sandbox.wrap (
+        (config.sandbox.wrap (
           { sloth, ... }:
           {
             app.package = ferdiumPkg;

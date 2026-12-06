@@ -47,7 +47,7 @@
       };
 
       home.packages = [
-        (config.lib.sandbox.wrap (
+        (config.sandbox.wrap (
           { sloth, ... }:
           {
             app.package = config.programs.spicetify.spicedSpotify;
