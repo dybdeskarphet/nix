@@ -11,27 +11,11 @@
       lib,
       inputs,
       config,
-      sandbox,
       ...
     }:
-    let
-      sandboxedGimp = sandbox.wrap {
-        package = pkgs.gimp;
-        appId = "org.gimp.GIMP";
-        extraEntrypoints = [
-          "/bin/gimp-3.2"
-          "/bin/gimp-3"
-        ];
-        mkdir = [ "${config.xdg.configHome}/GIMP" ];
-        rw = [
-          config.xdg.userDirs.pictures
-          config.xdg.userDirs.download
-        ];
-      };
-    in
     {
       home.packages = [
-        sandboxedGimp
+        pkgs.gimp
       ];
 
       home.activation.setupPhotoGIMP = lib.hm.dag.entryAfter [ "writeBoundary" ] ''

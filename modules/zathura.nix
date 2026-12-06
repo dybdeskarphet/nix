@@ -2,30 +2,15 @@
 {
   home.zathura =
     {
-      pkgs,
       lib,
       config,
       colors,
       rgba,
-      sandbox,
       ...
     }:
     {
       programs.zathura = {
         enable = true;
-
-        # Sandbox {{{
-        package = sandbox.wrap {
-          package = pkgs.zathura;
-          appId = "org.pwmt.zathura";
-          ro = [
-            "${config.xdg.configHome}/zathura"
-            config.xdg.userDirs.documents
-          ];
-          mkdir = [ "${config.xdg.dataHome}/zathura" ];
-          rw = [ config.xdg.userDirs.download ];
-        };
-        # }}}
 
         # Options & Colors {{{
         options = {

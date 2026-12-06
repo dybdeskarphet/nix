@@ -2,27 +2,14 @@
 {
   home.swayimg =
     {
-      pkgs,
       lib,
       config,
       colors,
-      sandbox,
       ...
     }:
     {
       programs.swayimg = {
         enable = true;
-        package = sandbox.wrap {
-          package = pkgs.swayimg;
-          appId = "org.swayimg.swayimg";
-          dbus = false;
-          ro = [
-            "${config.xdg.configHome}/swayimg"
-            config.xdg.userDirs.pictures
-            config.xdg.userDirs.download
-            "${config.home.homeDirectory}/code/nix/assets/wallpapers"
-          ];
-        };
         initLua = ''
           local palette = {
             background = "${colors.background}",

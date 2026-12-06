@@ -5,7 +5,6 @@
       pkgs,
       lib,
       config,
-      sandbox,
       ...
     }:
     let
@@ -24,28 +23,16 @@
       writePkg = pkgs.symlinkJoin {
         name = "styluslabs-write-wrapped";
         paths = [ pkgs.styluslabs-write ];
+        nativeBuildInputs = [ pkgs.makeBinaryWrapper ];
         postBuild = ''
+          wrapProgram $out/bin/Write \
+            --set SDL_VIDEODRIVER x11
           ln -s Write $out/bin/write_stylus
         '';
       };
-
-      sandboxedWrite = sandbox.wrap {
-        package = writePkg;
-        appId = "com.styluslabs.Write";
-        binPath = "bin/Write";
-        extraEntrypoints = [ "/bin/write_stylus" ];
-        x11 = true;
-        env.SDL_VIDEODRIVER = "x11";
-        mkdir = [ "${config.xdg.configHome}/styluslabs" ];
-        rw = [
-          config.xdg.userDirs.documents
-          config.xdg.userDirs.download
-          config.xdg.userDirs.pictures
-        ];
-      };
     in
     {
-      home.packages = [ sandboxedWrite ];
+      home.packages = [ writePkg ];
 
       xdg.configFile."styluslabs/write.xml".text = ''
         <?xml version="1.0"?>

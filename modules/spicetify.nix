@@ -8,27 +8,12 @@
   home.spicetify =
     {
       pkgs,
-      config,
       colors,
       stripHash,
-      sandbox,
       ...
     }:
     let
       spicePkgs = inputs.spicetify-nix.legacyPackages.${pkgs.stdenv.hostPlatform.system};
-
-      sandboxedSpotify = sandbox.wrap {
-        package = config.programs.spicetify.spicedSpotify;
-        appId = "com.spotify.Client";
-        net = true;
-        audio = true;
-        mpris = true;
-        x11 = true;
-        notify = true;
-        dbusPolicies."org.mpris.MediaPlayer2.spotify" = "own";
-        mkdir = [ "${config.xdg.configHome}/spotify" ];
-        ro = [ config.xdg.userDirs.music ];
-      };
     in
     {
       imports = [
@@ -36,9 +21,7 @@
       ];
 
       programs.spicetify = {
-        # Keep false so spicetify-nix does not install unsandboxed spotify
-        # alongside sandboxedSpotify; spicedSpotify is still built and wrapped above.
-        enable = false;
+        enable = true;
         theme = spicePkgs.themes.ziro;
 
         customColorScheme = {
@@ -59,10 +42,5 @@
           text = stripHash colors.on_surface;
         };
       };
-
-      home.packages = [
-        sandboxedSpotify
-      ]
-      ++ config.programs.spicetify.theme.extraPkgs;
     };
 }

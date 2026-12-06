@@ -5,7 +5,6 @@
       pkgs,
       lib,
       config,
-      sandbox,
       ...
     }:
     let
@@ -15,26 +14,9 @@
         (b / 255.0)
         a
       ];
-
-      # Sandbox {{{
-      sandboxedRnote = sandbox.wrap {
-        package = pkgs.rnote;
-        appId = "com.github.flxzt.rnote";
-        binPath = "bin/rnote";
-        mkdir = [
-          "${config.xdg.configHome}/rnote"
-          "${config.xdg.dataHome}/rnote"
-        ];
-        rw = [
-          config.xdg.userDirs.documents
-          config.xdg.userDirs.download
-          config.xdg.userDirs.pictures
-        ];
-      };
-      # }}}
     in
     {
-      home.packages = [ sandboxedRnote ];
+      home.packages = [ pkgs.rnote ];
 
       # Dconf Settings {{{
       dconf.settings."com/github/flxzt/rnote" = {
