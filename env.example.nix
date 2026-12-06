@@ -25,10 +25,6 @@
     # };
   };
 
-  todotxt = {
-    current = "/home/user/doc/todo.txt";
-  };
-
   borg = {
     repo = "/mnt/backup/borg_backups";
     items = [
