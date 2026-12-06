@@ -2,8 +2,6 @@
   inputs,
   lib,
   config,
-  colors,
-  colorHelpers,
   ...
 }:
 let
@@ -14,9 +12,9 @@ let
       config.allowUnfree = true;
     };
 
-  sharedArgs = colorHelpers // {
-    inherit inputs colors;
-    inherit (config) env;
+  sharedArgs = {
+    inherit inputs;
+    inherit (config) env colors colorHelpers;
   };
 in
 {

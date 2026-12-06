@@ -4,7 +4,7 @@
     {
       pkgs,
       colors,
-      toCssDefineColors,
+      colorHelpers,
       ...
     }:
     let
@@ -29,7 +29,7 @@
         systemd.enable = true;
 
         style = ''
-          ${toCssDefineColors colors}
+          ${colorHelpers.toCssDefineColors colors}
 
           ${builtins.readFile ./style.css}
         '';

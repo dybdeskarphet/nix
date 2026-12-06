@@ -4,7 +4,7 @@
     {
       pkgs,
       colors,
-      stripHash,
+      colorHelpers,
       ...
     }:
     {
@@ -25,32 +25,32 @@
           };
 
           colors-dark = {
-            foreground = stripHash colors.on_surface;
-            background = stripHash colors.background;
+            foreground = colorHelpers.stripHash colors.on_surface;
+            background = colorHelpers.stripHash colors.background;
 
-            regular0 = stripHash colors.surface_container_high;
-            regular1 = stripHash colors.red;
-            regular2 = stripHash colors.green;
-            regular3 = stripHash colors.yellow;
-            regular4 = stripHash colors.blue;
-            regular5 = stripHash colors.magenta;
-            regular6 = stripHash colors.cyan;
-            regular7 = stripHash colors.on_surface_variant;
+            regular0 = colorHelpers.stripHash colors.surface_container_high;
+            regular1 = colorHelpers.stripHash colors.red;
+            regular2 = colorHelpers.stripHash colors.green;
+            regular3 = colorHelpers.stripHash colors.yellow;
+            regular4 = colorHelpers.stripHash colors.blue;
+            regular5 = colorHelpers.stripHash colors.magenta;
+            regular6 = colorHelpers.stripHash colors.cyan;
+            regular7 = colorHelpers.stripHash colors.on_surface_variant;
 
-            bright0 = stripHash colors.outline;
-            bright1 = stripHash colors.red;
-            bright2 = stripHash colors.green;
-            bright3 = stripHash colors.yellow;
-            bright4 = stripHash colors.blue;
-            bright5 = stripHash colors.magenta;
-            bright6 = stripHash colors.cyan;
-            bright7 = stripHash colors.on_background;
+            bright0 = colorHelpers.stripHash colors.outline;
+            bright1 = colorHelpers.stripHash colors.red;
+            bright2 = colorHelpers.stripHash colors.green;
+            bright3 = colorHelpers.stripHash colors.yellow;
+            bright4 = colorHelpers.stripHash colors.blue;
+            bright5 = colorHelpers.stripHash colors.magenta;
+            bright6 = colorHelpers.stripHash colors.cyan;
+            bright7 = colorHelpers.stripHash colors.on_background;
 
             alpha = 0.90;
             alpha-mode = "matching";
 
-            jump-labels = "${stripHash colors.background} ${stripHash colors.yellow}";
-            urls = stripHash colors.cyan;
+            jump-labels = "${colorHelpers.stripHash colors.background} ${colorHelpers.stripHash colors.yellow}";
+            urls = colorHelpers.stripHash colors.cyan;
           };
           # }}}
 

@@ -11,21 +11,21 @@ let
   matugenCfg = (pkgs.formats.toml { }).generate "matugen-config.toml" {
     config = {
       fallback_color = "#808080";
-      custom_colors = {
-        red = { color = "#ff0000"; blend = true; };
-        green = { color = "#00ff00"; blend = true; };
-        yellow = { color = "#ffcc00"; blend = true; };
-        blue = { color = "#0000ff"; blend = true; };
-        magenta = { color = "#ff00ff"; blend = true; };
-        cyan = { color = "#00ffff"; blend = true; };
+      custom_colors = lib.mapAttrs (_: color: { inherit color; blend = true; }) {
+        red = "#ff0000";
+        green = "#00ff00";
+        yellow = "#ffcc00";
+        blue = "#0000ff";
+        magenta = "#ff00ff";
+        cyan = "#00ffff";
       };
     };
     templates = { };
   };
 
-  wallpaper = config.env.wallpaper or "";
+  wallpaper = config.env.wallpaper or null;
   matugenTarget =
-    if wallpaper != "" then
+    if wallpaper != null && wallpaper != "" then
       ''image "${../assets/wallpapers + "/${baseNameOf wallpaper}"}" --source-color-index 0 --include-image-in-json false''
     else
       ''color hex "#808080"'';
@@ -74,8 +74,16 @@ let
   # }}}
 in
 {
-  _module.args = {
-    inherit colors colorHelpers;
+  options.colors = lib.mkOption {
+    type = lib.types.attrsOf lib.types.str;
+    default = colors;
+    readOnly = true;
+  };
+
+  options.colorHelpers = lib.mkOption {
+    type = lib.types.attrsOf lib.types.anything;
+    default = colorHelpers;
+    readOnly = true;
   };
 }
 

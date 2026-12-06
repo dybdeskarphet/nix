@@ -10,7 +10,7 @@
       pkgs,
       config,
       colors,
-      stripHash,
+      colorHelpers,
       ...
     }:
     let
@@ -28,21 +28,21 @@
         theme = spicePkgs.themes.ziro;
 
         customColorScheme = {
-          button = stripHash colors.primary;
-          button-active = stripHash colors.primary;
-          button-disabled = stripHash colors.surface_container_high;
-          card = stripHash colors.surface_container_lowest;
-          main = stripHash colors.surface;
-          misc = stripHash colors.surface;
-          notification = stripHash colors.surface_container_lowest;
-          notification-error = stripHash colors.error;
-          player = stripHash colors.surface;
-          selected-row = stripHash colors.primary;
-          shadow = stripHash colors.on_primary;
-          sidebar = stripHash colors.surface;
-          subtext = stripHash colors.on_surface_variant;
-          tab-active = stripHash colors.primary;
-          text = stripHash colors.on_surface;
+          button = colorHelpers.stripHash colors.primary;
+          button-active = colorHelpers.stripHash colors.primary;
+          button-disabled = colorHelpers.stripHash colors.surface_container_high;
+          card = colorHelpers.stripHash colors.surface_container_lowest;
+          main = colorHelpers.stripHash colors.surface;
+          misc = colorHelpers.stripHash colors.surface;
+          notification = colorHelpers.stripHash colors.surface_container_lowest;
+          notification-error = colorHelpers.stripHash colors.error;
+          player = colorHelpers.stripHash colors.surface;
+          selected-row = colorHelpers.stripHash colors.primary;
+          shadow = colorHelpers.stripHash colors.on_primary;
+          sidebar = colorHelpers.stripHash colors.surface;
+          subtext = colorHelpers.stripHash colors.on_surface_variant;
+          tab-active = colorHelpers.stripHash colors.primary;
+          text = colorHelpers.stripHash colors.on_surface;
         };
       };
 

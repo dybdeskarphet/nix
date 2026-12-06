@@ -5,7 +5,7 @@
       lib,
       config,
       colors,
-      rgba,
+      colorHelpers,
       ...
     }:
     {
@@ -16,8 +16,8 @@
         options = {
           recolor = true;
           recolor-keephue = true;
-          recolor-lightcolor = rgba 1 colors.surface;
-          recolor-darkcolor = rgba 1 colors.on_surface;
+          recolor-lightcolor = colorHelpers.rgba 1 colors.surface;
+          recolor-darkcolor = colorHelpers.rgba 1 colors.on_surface;
 
           selection-clipboard = "clipboard";
           incremental-search = true;

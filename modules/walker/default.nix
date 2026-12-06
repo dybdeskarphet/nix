@@ -10,7 +10,7 @@
       pkgs,
       inputs,
       colors,
-      rgba,
+      colorHelpers,
       ...
     }:
     {
@@ -174,14 +174,14 @@
             }
 
             .box-wrapper {
-              background-color: ${rgba 0.8 colors.surface_container_low};
-              border: 1px solid ${rgba 0.7 colors.outline_variant};
+              background-color: ${colorHelpers.rgba 0.8 colors.surface_container_low};
+              border: 1px solid ${colorHelpers.rgba 0.7 colors.outline_variant};
               border-radius: 8px;
             }
 
             .search-container {
               padding: 15px 18px;
-              border-bottom: 1px solid ${rgba 0.4 colors.outline_variant};
+              border-bottom: 1px solid ${colorHelpers.rgba 0.4 colors.outline_variant};
             }
 
             .input {
@@ -193,7 +193,7 @@
             }
 
             .input selection {
-              background-color: ${rgba 0.25 colors.primary};
+              background-color: ${colorHelpers.rgba 0.25 colors.primary};
             }
 
             .placeholder,
@@ -214,8 +214,8 @@
             }
 
             child:selected .item-box {
-              background-color: ${rgba 0.1 colors.on_surface};
-              border: 1px solid ${rgba 0.6 colors.outline_variant};
+              background-color: ${colorHelpers.rgba 0.1 colors.on_surface};
+              border: 1px solid ${colorHelpers.rgba 0.6 colors.outline_variant};
               color: ${colors.primary};
             }
 
@@ -230,7 +230,7 @@
 
             .preview {
               padding: 12px;
-              border-left: 1px solid ${rgba 0.4 colors.outline_variant};
+              border-left: 1px solid ${colorHelpers.rgba 0.4 colors.outline_variant};
               color: ${colors.on_surface};
             }
 
@@ -252,7 +252,7 @@
 
             .error {
               padding: 9px 18px;
-              background-color: ${rgba 0.5 colors.error_container};
+              background-color: ${colorHelpers.rgba 0.5 colors.error_container};
               color: ${colors.on_error_container};
             }
           '';
