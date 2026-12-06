@@ -50,7 +50,7 @@
             invisible = 1;
           };
 
-          "app-name=elecwhat" = {
+          "desktop-entry=org.ferdium.Ferdium" = {
             max-icon-size = 64;
             default-timeout = 8000;
           };
