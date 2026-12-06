@@ -42,16 +42,15 @@
       };
 
       xdg.configFile = {
-        "elephant/providerlist.toml".source =
-          (pkgs.formats.toml { }).generate "providerlist.toml"
-            {
-              hidden = [
-                "desktopapplications"
-                "runner"
-              ];
-            };
+        "elephant/providerlist.toml".source = (pkgs.formats.toml { }).generate "providerlist.toml" {
+          hidden = [
+            "desktopapplications"
+            "runner"
+          ];
+        };
         "elephant/menus/bookmarks.lua".source = "${inputs.elephant-community}/bookmarks/bookmarks.lua";
-        "elephant/menus/nerdfont-icons.lua".source = "${inputs.elephant-community}/nerdfont-icons/nerdfont-icons.lua";
+        "elephant/menus/nerdfont-icons.lua".source =
+          "${inputs.elephant-community}/nerdfont-icons/nerdfont-icons.lua";
       };
 
       services.walker = {

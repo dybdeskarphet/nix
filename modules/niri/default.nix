@@ -61,10 +61,10 @@
           include "~/.config/niri/extra.kdl"
           ${lib.optionalString ((config.gtk.cursorTheme.name or null) != null) ''
 
-          cursor {
-              xcursor-theme "${config.gtk.cursorTheme.name}"
-              xcursor-size ${toString config.gtk.cursorTheme.size}
-          }
+            cursor {
+                xcursor-theme "${config.gtk.cursorTheme.name}"
+                xcursor-size ${toString config.gtk.cursorTheme.size}
+            }
           ''}
 
           layout {
