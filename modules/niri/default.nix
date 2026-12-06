@@ -34,6 +34,17 @@
 
       programs.fish.loginShellInit = lib.mkIf config.programs.fish.enable (builtins.readFile ./init.fish);
 
+      services.hypridle.settings = lib.mkIf config.services.hypridle.enable {
+        general.after_sleep_cmd = "${lib.getExe pkgs.niri} msg action power-on-monitors";
+        listener = [
+          {
+            timeout = 900;
+            on-timeout = "${lib.getExe pkgs.niri} msg action power-off-monitors";
+            on-resume = "${lib.getExe pkgs.niri} msg action power-on-monitors";
+          }
+        ];
+      };
+
       systemd.user.services.niriusd = {
         Unit = {
           Description = "Nirius daemon for niri";

@@ -1,22 +1,26 @@
 { ... }:
 {
   home.hypridle =
-    { pkgs, lib, ... }:
+    {
+      pkgs,
+      lib,
+      config,
+      ...
+    }:
     {
       services.hypridle = {
         enable = true;
 
         settings = {
+          general = {
+            lock_cmd = lib.mkIf config.programs.hyprlock.enable "${pkgs.procps}/bin/pidof hyprlock || ${lib.getExe pkgs.hyprlock}";
+            before_sleep_cmd = "${pkgs.systemd}/bin/loginctl lock-session";
+          };
+
           listener = [
             {
               timeout = 300;
-              on-timeout = "${lib.getExe pkgs.hyprlock}";
-              on-resume = "${lib.getExe pkgs.niri} msg action power-on-monitors";
-            }
-            {
-              timeout = 900;
-              on-timeout = "${lib.getExe pkgs.niri} msg action power-off-monitors";
-              on-resume = "${lib.getExe pkgs.niri} msg action power-on-monitors";
+              on-timeout = "${pkgs.systemd}/bin/loginctl lock-session";
             }
             {
               timeout = 960;
