@@ -5,20 +5,22 @@
       pkgs,
       lib,
       config,
+      colors,
+      colorHelpers,
       ...
     }:
     let
       palette = [
-        "#1E2122"
-        "#F9F5D7"
-        "#D3879C"
-        "#84A599"
-        "#8EC07D"
-        "#FABD2F"
-        "#FE811A"
-        "#FB4A35"
+        colors.background
+        colors.on_surface
+        colors.magenta
+        colors.cyan
+        colors.green
+        colors.yellow
+        colors.blue
+        colors.red
       ];
-      savedColors = lib.concatMapStringsSep "," (hex: "#FF" + (lib.removePrefix "#" hex)) palette;
+      savedColors = lib.concatMapStringsSep "," (hex: "#FF${colorHelpers.stripHash hex}") palette;
 
       writePkg = pkgs.symlinkJoin {
         name = "styluslabs-write-wrapped";
