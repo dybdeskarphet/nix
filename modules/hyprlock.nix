@@ -10,15 +10,31 @@
 
   # Home Manager {{{
   home.hyprlock =
-    { config, env, ... }:
+    {
+      config,
+      env,
+      colors,
+      colorHelpers,
+      ...
+    }:
     {
       programs.hyprlock = {
         enable = true;
 
         settings = {
           general = {
-            grace = 0;
-            disable_loading_bar = false;
+            hide_cursor = true;
+            ignore_empty_input = true;
+          };
+
+          animations = {
+            enabled = true;
+            bezier = "ease, 0.25, 0.1, 0.25, 1.0";
+            animation = [
+              "fadeIn, 1, 3, ease"
+              "fadeOut, 1, 2, ease"
+              "inputFieldDots, 1, 2, ease"
+            ];
           };
 
           background = [
@@ -33,7 +49,7 @@
               monitor = "";
               path = env.hyprlock.pp;
               border_size = 2;
-              border_color = "rgba(255, 255, 255, .75)";
+              border_color = colorHelpers.rgba 0.75 colors.on_surface;
               size = 95;
               rounding = -1;
               rotate = 0;
@@ -49,10 +65,10 @@
             {
               monitor = "";
               size = "320, 55";
-              color = "rgba(255, 255, 255, .1)";
+              color = colorHelpers.rgba 0.1 colors.on_surface;
               rounding = -1;
               border_size = 0;
-              border_color = "rgba(255, 255, 255, 1)";
+              border_color = colorHelpers.rgba 1 colors.on_surface;
               rotate = 0;
               xray = false;
               position = "160, -140";
@@ -65,7 +81,7 @@
             {
               monitor = "";
               text = "Welcome!";
-              color = "rgba(216, 222, 233, .75)";
+              color = colorHelpers.rgba 0.75 colors.on_surface;
               font_size = 55;
               font_family = "proportional_font";
               position = "152, 320";
@@ -74,8 +90,8 @@
             }
             {
               monitor = "";
-              text = "cmd[update:1000] echo \"<span>$(date +\"%H:%M\")</span>\"";
-              color = "rgba(216, 222, 233, .75)";
+              text = "$TIME";
+              color = colorHelpers.rgba 0.75 colors.on_surface;
               font_size = 40;
               font_family = "proportional_font";
               position = "247, 240";
@@ -84,8 +100,8 @@
             }
             {
               monitor = "";
-              text = "cmd[update:1000] echo -e \"$(date +\"%A, %B %d\")\"";
-              color = "rgba(216, 222, 233, .75)";
+              text = ''cmd[update:60000] date +"%A, %B %d"'';
+              color = colorHelpers.rgba 0.75 colors.on_surface;
               font_size = 19;
               font_family = "proportional_font";
               position = "199, 175";
@@ -95,7 +111,7 @@
             {
               monitor = "";
               text = "    $USER";
-              color = "rgba(216, 222, 233, 0.80)";
+              color = colorHelpers.rgba 0.8 colors.on_surface;
               font_size = 16;
               font_family = "proportional_font";
               position = "260, -140";
@@ -104,8 +120,8 @@
             }
             {
               monitor = "";
-              text = ''cmd[] printf '"First a warning, musical;\nthen the hour, irrevocable.\nThe leaden circles dissolved in the air."\n— Virginia Woolf, Mrs. Dalloway' '';
-              color = "rgba(255, 255, 255, 0.65)";
+              text = ''"First a warning, musical;\nthen the hour, irrevocable.\nThe leaden circles dissolved in the air."\n— Virginia Woolf, Mrs. Dalloway'';
+              color = colorHelpers.rgba 0.65 colors.on_surface;
               text_align = "center";
               font_size = 14;
               font_family = "proportional_font";
@@ -119,16 +135,20 @@
             {
               monitor = "";
               size = "320, 55";
-              outline_thickness = 0;
+              outline_thickness = 2;
               dots_size = 0.2;
               dots_spacing = 0.2;
               dots_center = true;
-              outer_color = "rgba(255, 255, 255, 0)";
-              inner_color = "rgba(255, 255, 255, 0.1)";
-              font_color = "rgb(200, 200, 200)";
+              outer_color = colorHelpers.rgba 0 colors.outline;
+              inner_color = colorHelpers.rgba 0.1 colors.on_surface;
+              font_color = colorHelpers.rgba 0.85 colors.on_surface;
+              check_color = colorHelpers.rgba 0.8 colors.primary;
+              fail_color = colorHelpers.rgba 0.85 colors.error;
+              capslock_color = colorHelpers.rgba 0.85 colors.tertiary;
               fade_on_empty = false;
               font_family = "proportional_font";
-              placeholder_text = ''<i><span foreground="##ffffff99">    Enter Password </span></i>'';
+              placeholder_text = ''<i><span foreground="##${colorHelpers.stripHash colors.on_surface}99">    Enter Password </span></i>'';
+              fail_text = ''<i><span foreground="##${colorHelpers.stripHash colors.error}">$FAIL <b>($ATTEMPTS)</b></span></i>'';
 
               hide_input = false;
               position = "160, -220";
