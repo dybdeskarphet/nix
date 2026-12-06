@@ -82,7 +82,10 @@
               "providerlist"
               "desktopapplications"
               "runner"
-              "menus"
+              "menus:niri"
+              "menus:quickmenu"
+              "menus:scrcpy"
+              "menus:tablet"
             ];
             empty = [
               "providerlist"
