@@ -52,7 +52,6 @@
         font = {
           name = "Adwaita Sans";
           size = 11;
-          package = pkgs.adwaita-fonts;
         };
 
         gtk3.extraCss = gtkCss;
