@@ -93,6 +93,10 @@
         ];
       };
 
+      programs.fish.shellAbbrs = lib.mkIf config.programs.fish.enable {
+        "t" = "tmuxp load todo";
+      };
+
       xdg.configFile = {
         "tmuxp".source = ./sessions;
         "fish/functions/tp.fish" = lib.mkIf config.programs.fish.enable {
