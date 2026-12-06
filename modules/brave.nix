@@ -13,12 +13,10 @@
       # PWAs {{{
       apps = [
         {
-          bin = "google-meet";
           name = "Google Meet";
           url = "https://meet.google.com/home";
         }
         {
-          bin = "gemini";
           name = "Gemini";
           url = "https://gemini.google.com";
         }
@@ -36,19 +34,6 @@
           };
         }
       );
-
-      pwaWrappers = map (
-        app:
-        pkgs.writeShellScriptBin app.bin ''
-          desktop_file=$(grep -l -i "^Name=${app.name}$" "$HOME"/.local/share/applications/{chrome,brave}-*-Default.desktop 2>/dev/null | head -n 1 || true)
-          if [ -n "$desktop_file" ]; then
-            exec_line=$(sed -n 's/^Exec=//p' "$desktop_file" | head -n 1)
-            eval "exec $exec_line \"\$@\""
-          else
-            exec brave --profile-directory=Default --app="${app.url}" "$@"
-          fi
-        ''
-      ) apps;
       # }}}
     in
     {
@@ -149,10 +134,6 @@
           }) apps;
         };
       };
-      # }}}
-
-      # PWA Launchers {{{
-      environment.systemPackages = pwaWrappers;
       # }}}
     };
 }
