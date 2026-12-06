@@ -1,11 +1,12 @@
 {
   inputs,
+  lib,
+  config,
   env,
   ...
 }:
 let
-  lib = inputs.nixpkgs.lib;
-  pkgs = inputs.nixpkgs.legacyPackages.${env.system};
+  pkgs = inputs.nixpkgs.legacyPackages.${builtins.head config.systems};
 
   # Matugen Palette {{{
   matugenCfg = (pkgs.formats.toml { }).generate "matugen-config.toml" {

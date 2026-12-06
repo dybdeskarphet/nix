@@ -1,5 +1,6 @@
 {
   inputs,
+  lib,
   config,
   env,
   colors,
@@ -7,12 +8,10 @@
   ...
 }:
 let
-  lib = inputs.nixpkgs.lib;
-
   mkPkgs =
-    input:
+    system: input:
     import input {
-      system = env.system;
+      inherit system;
       config.allowUnfree = true;
     };
 
@@ -22,8 +21,6 @@ let
       env
       colors
       ;
-    pkgs-stable = mkPkgs inputs.nixpkgs-stable;
-    pkgs-small = mkPkgs inputs.nixpkgs-small;
   };
 in
 {
@@ -36,6 +33,10 @@ in
           };
           stateVersion = lib.mkOption {
             type = lib.types.str;
+          };
+          system = lib.mkOption {
+            type = lib.types.str;
+            default = "x86_64-linux";
           };
           exclude = lib.mkOption {
             type = lib.types.listOf lib.types.str;
@@ -70,6 +71,7 @@ in
       {
         username,
         stateVersion,
+        system,
         exclude,
         nixos,
         home,
@@ -77,6 +79,8 @@ in
       let
         specialArgs = sharedArgs // {
           inherit username;
+          pkgs-stable = mkPkgs system inputs.nixpkgs-stable;
+          pkgs-small = mkPkgs system inputs.nixpkgs-small;
         };
         pick = mods: lib.attrValues (removeAttrs mods exclude);
       in
@@ -87,17 +91,19 @@ in
           {
             networking.hostName = lib.mkDefault name;
             system.stateVersion = lib.mkDefault stateVersion;
-            home-manager.useGlobalPkgs = true;
-            home-manager.useUserPackages = true;
-            home-manager.extraSpecialArgs = specialArgs;
-            home-manager.users.${username} = {
-              home.stateVersion = lib.mkDefault stateVersion;
-              imports = pick config.home ++ [ home ];
+            home-manager = {
+              useGlobalPkgs = true;
+              useUserPackages = true;
+              extraSpecialArgs = specialArgs;
+              users.${username} = {
+                home.stateVersion = lib.mkDefault stateVersion;
+                imports = pick config.home ++ [ home ];
+              };
             };
           }
-          nixos
         ]
-        ++ pick config.nixos;
+        ++ pick config.nixos
+        ++ [ nixos ];
       }
     ) config.hosts;
   };

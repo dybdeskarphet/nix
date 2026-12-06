@@ -8,7 +8,6 @@
 {
   homeSSID = "MyHomeWiFi"; # or null
   wallpaper = "gashadokuro.png"; # filename in assets/wallpapers/, or null
-  system = "x86_64-linux";
 
   openvpn = {
     profiles = [
