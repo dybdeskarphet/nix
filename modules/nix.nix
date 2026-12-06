@@ -108,6 +108,7 @@
           libpulseaudio
           libogg
           libvorbis
+          icu
         ];
       };
 
