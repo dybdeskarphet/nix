@@ -14,124 +14,97 @@
       ...
     }:
     let
-      mk = inputs.nixpak.lib.nixpak {
-        inherit lib pkgs;
-      };
+      mkNixPak = inputs.nixpak.lib.nixpak { inherit lib pkgs; };
 
-      xdgDataDirs = lib.makeSearchPath "share" (
-        lib.unique (
-          lib.filter (p: p != null) [
-            (config.gtk.theme.package or null)
-            (config.gtk.iconTheme.package or null)
-            (config.gtk.cursorTheme.package or null)
-          ]
-          ++ [
-            pkgs.adwaita-icon-theme
-            pkgs.hicolor-icon-theme
-            pkgs.shared-mime-info
-          ]
-        )
+      themePkgs = lib.unique (
+        lib.remove null [
+          (config.gtk.theme.package or null)
+          (config.gtk.iconTheme.package or null)
+          (config.gtk.cursorTheme.package or null)
+          pkgs.adwaita-icon-theme
+          pkgs.hicolor-icon-theme
+          pkgs.shared-mime-info
+        ]
       );
 
-      mkSandbox =
+      base =
+        { config, sloth, ... }:
         {
-          package,
-          appId,
-          binPath ? null,
-          extraEntrypoints ? [ ],
-          net ? false,
-          audio ? false,
-          x11 ? false,
-          mpris ? false,
-          notify ? false,
-          tray ? false,
-          isolatedConfig ? false,
-          dbus ? true,
-          dbusPolicies ? { },
-          env ? { },
-          ro ? [ ],
-          rw ? [ ],
-          mkdir ? [ ],
-          extra ? [ ],
-        }:
-        mk {
-          config =
-            { sloth, ... }:
-            {
-              imports =
-                [ inputs.nixpak.nixpakModules.gui-base ]
-                ++ lib.optional net inputs.nixpak.nixpakModules.network
-                ++ lib.optional mpris inputs.nixpak.nixpakModules.mpris2-player
-                ++ lib.toList extra;
+          gpu.enable = lib.mkDefault true;
+          locale.enable = true;
+          timeZone.enable = true;
+          etc.sslCertificates.enable = lib.mkDefault config.bubblewrap.network;
 
-              app = {
-                inherit package;
-              }
-              // lib.optionalAttrs (binPath != null) { inherit binPath; }
-              // lib.optionalAttrs (extraEntrypoints != [ ]) { inherit extraEntrypoints; };
+          fonts = {
+            enable = lib.mkDefault true;
+            fonts = osConfig.fonts.packages;
+          };
 
-              flatpak.appId = appId;
-              gpu.provider = lib.mkForce "nixos";
-              timeZone.enable = true;
+          dbus.policies = {
+            "${config.flatpak.appId}" = "own";
+            "${config.flatpak.appId}.*" = "own";
+            "org.freedesktop.DBus" = "talk";
+            "org.freedesktop.portal.*" = "talk";
+            "ca.desrt.dconf" = "talk";
+            "org.gtk.vfs" = "talk";
+            "org.gtk.vfs.*" = "talk";
+            "org.a11y.Bus" = "talk";
+          };
 
-              fonts.fonts =
-                osConfig.fonts.packages
-                ++ lib.optional ((config.gtk.font.package or null) != null) config.gtk.font.package;
+          bubblewrap = {
+            dieWithParent = true;
+            newSession = true;
+            network = lib.mkDefault false;
+            sockets.wayland = lib.mkDefault true;
 
-              dbus = {
-                enable = lib.mkIf (!dbus) false;
-                policies =
-                  lib.optionalAttrs notify { "org.freedesktop.Notifications" = "talk"; }
-                  // lib.optionalAttrs tray {
-                    "org.kde.StatusNotifierWatcher" = "talk";
-                    "org.freedesktop.StatusNotifierWatcher" = "talk";
-                  }
-                  // dbusPolicies;
-              };
-
-              bubblewrap = {
-                dieWithParent = true;
-                newSession = true;
-                sockets = {
-                  pulse = lib.mkForce audio;
-                  pipewire = audio;
-                  inherit x11;
-                };
-                env = {
-                  XDG_DATA_DIRS = lib.mkForce xdgDataDirs;
-                }
-                // env;
-                bind = {
-                  ro = [
-                    "/etc/passwd"
-                    "/etc/group"
-                  ]
-                  ++ ro;
-                  rw = [
-                    [
-                      (sloth.mkdir (sloth.concat' sloth.appCacheDir "/tmp"))
-                      "/tmp"
-                    ]
-                    [
-                      (sloth.mkdir sloth.appCacheDir)
-                      sloth.xdgCacheHome
-                    ]
-                  ]
-                  ++ lib.optional isolatedConfig [
-                    (sloth.mkdir sloth.appConfigDir)
-                    sloth.xdgConfigHome
-                  ]
-                  ++ map sloth.mkdir mkdir
-                  ++ rw;
-                };
-              };
+            env = {
+              XDG_DATA_DIRS = lib.mkDefault (lib.makeSearchPath "share" themePkgs);
+              XCURSOR_PATH = lib.mkDefault (lib.makeSearchPath "share/icons" themePkgs);
             };
+
+            bind = {
+              rw = [
+                [
+                  (sloth.mkdir (sloth.concat' sloth.appCacheDir "/tmp"))
+                  "/tmp"
+                ]
+                [
+                  (sloth.mkdir sloth.appCacheDir)
+                  sloth.xdgCacheHome
+                ]
+                (sloth.concat' sloth.xdgCacheHome "/mesa_shader_cache")
+                (sloth.concat' sloth.xdgCacheHome "/mesa_shader_cache_db")
+                (sloth.concat' sloth.xdgCacheHome "/radv_builtin_shaders")
+
+                (sloth.concat' sloth.runtimeDir "/at-spi/bus")
+                (sloth.concat' sloth.runtimeDir "/gvfsd")
+                (sloth.concat' sloth.runtimeDir "/dconf")
+                [
+                  (sloth.concat' sloth.runtimeDir "/doc/by-app/${config.flatpak.appId}")
+                  (sloth.concat' sloth.runtimeDir "/doc")
+                ]
+              ];
+
+              ro = [
+                "/etc/passwd"
+                "/etc/group"
+                (sloth.concat' sloth.xdgConfigHome "/gtk-2.0")
+                (sloth.concat' sloth.xdgConfigHome "/gtk-3.0")
+                (sloth.concat' sloth.xdgConfigHome "/gtk-4.0")
+                (sloth.concat' sloth.xdgConfigHome "/dconf")
+              ];
+            };
+          };
         };
     in
     {
-      _module.args.sandbox = {
-        mk = mkSandbox;
-        wrap = args: (mkSandbox args).config.env;
-      };
+      lib.sandbox.wrap =
+        mod:
+        (mkNixPak {
+          config.imports = [
+            base
+            mod
+          ];
+        }).config.env;
     };
 }

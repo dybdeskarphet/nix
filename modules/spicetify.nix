@@ -8,6 +8,7 @@
   home.spicetify =
     {
       pkgs,
+      config,
       colors,
       stripHash,
       ...
@@ -21,7 +22,9 @@
       ];
 
       programs.spicetify = {
-        enable = true;
+        # Keep false so spicetify-nix does not install unsandboxed spotify
+        # alongside the sandboxed package; spicedSpotify is still built below.
+        enable = false;
         theme = spicePkgs.themes.ziro;
 
         customColorScheme = {
@@ -42,5 +45,30 @@
           text = stripHash colors.on_surface;
         };
       };
+
+      home.packages = [
+        (config.lib.sandbox.wrap (
+          { sloth, ... }:
+          {
+            app.package = config.programs.spicetify.spicedSpotify;
+            flatpak.appId = "com.spotify.Client";
+            dbus.policies = {
+              "org.freedesktop.Notifications" = "talk";
+              "org.mpris.MediaPlayer2.spotify" = "own";
+            };
+            bubblewrap = {
+              network = true;
+              sockets = {
+                pulse = true;
+                pipewire = true;
+                x11 = true;
+              };
+              bind.ro = [ config.xdg.userDirs.music ];
+              bind.rw = [ (sloth.mkdir "${config.xdg.configHome}/spotify") ];
+            };
+          }
+        ))
+      ]
+      ++ config.programs.spicetify.theme.extraPkgs;
     };
 }
