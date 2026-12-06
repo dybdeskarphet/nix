@@ -2,7 +2,6 @@
   inputs,
   lib,
   config,
-  env,
   ...
 }:
 let
@@ -24,7 +23,7 @@ let
     templates = { };
   };
 
-  wallpaper = env.wallpaper or "";
+  wallpaper = config.env.wallpaper or "";
   matugenTarget =
     if wallpaper != "" then
       ''image "${../assets/wallpapers + "/${baseNameOf wallpaper}"}" --source-color-index 0 --include-image-in-json false''

@@ -1,23 +1,30 @@
-{ inputs, ... }:
+{ inputs, lib, ... }:
 {
   imports = [
     inputs.flake-file.flakeModules.dendritic
-    (inputs.nixpkgs.lib.mkAliasOptionModule [ "nixos" ] [ "flake" "modules" "nixos" ])
-    (inputs.nixpkgs.lib.mkAliasOptionModule [ "home" ] [ "flake" "modules" "homeManager" ])
+    (lib.mkAliasOptionModule [ "nixos" ] [ "flake" "modules" "nixos" ])
+    (lib.mkAliasOptionModule [ "home" ] [ "flake" "modules" "homeManager" ])
   ];
 
-  systems = [ "x86_64-linux" ];
-  _module.args.env = import "${inputs.private}/env.nix";
+  options.env = lib.mkOption {
+    type = lib.types.attrsOf lib.types.anything;
+    default = import "${inputs.private}/env.nix";
+    readOnly = true;
+  };
 
-  flake-file = {
-    description = "Dybdeskarphet NixOS";
-    inputs = {
-      nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-      flake-file.url = "github:vic/flake-file";
-      import-tree.url = "github:vic/import-tree";
-      private = {
-        url = "git+ssh://git@github.com/dybdeskarphet/nix-private";
-        flake = false;
+  config = {
+    systems = [ "x86_64-linux" ];
+
+    flake-file = {
+      description = "Dybdeskarphet NixOS";
+      inputs = {
+        nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+        flake-file.url = "github:vic/flake-file";
+        import-tree.url = "github:vic/import-tree";
+        private = {
+          url = "git+ssh://git@github.com/dybdeskarphet/nix-private";
+          flake = false;
+        };
       };
     };
   };

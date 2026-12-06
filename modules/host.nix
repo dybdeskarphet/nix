@@ -2,7 +2,6 @@
   inputs,
   lib,
   config,
-  env,
   colors,
   colorHelpers,
   ...
@@ -16,11 +15,8 @@ let
     };
 
   sharedArgs = colorHelpers // {
-    inherit
-      inputs
-      env
-      colors
-      ;
+    inherit inputs colors;
+    inherit (config) env;
   };
 in
 {
