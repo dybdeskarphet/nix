@@ -68,4 +68,23 @@
     devices = { };
     folders = { };
   };
+
+  tmuxp = {
+    abbrs = {
+      # Fish abbreviations mapped to `tmuxp load <session>`
+      # t = "todo";
+    };
+    sessions = {
+      # Generated as JSON files under ~/.config/tmuxp/<name>.json
+      # todo = {
+      #   start_directory = "~/doc/todo/";
+      #   windows = [
+      #     {
+      #       window_name = "nvim";
+      #       panes = [ "nvim" ];
+      #     }
+      #   ];
+      # };
+    };
+  };
 }

@@ -5,9 +5,13 @@
       lib,
       config,
       colors,
+      env,
       ...
     }:
     let
+      tmuxpSessions = env.tmuxp.sessions or { };
+      tmuxpAbbrs = env.tmuxp.abbrs or { };
+
       # Extra Config Sections {{{
       bindings = ''
         bind | split-window -h
@@ -93,27 +97,34 @@
         ];
       };
 
-      programs.fish.shellAbbrs = lib.mkIf config.programs.fish.enable {
-        "t" = "tmuxp load todo";
-      };
+      programs.fish.shellAbbrs = lib.mkIf config.programs.fish.enable (
+        lib.mapAttrs (_: session: "tmuxp load ${session}") tmuxpAbbrs
+      );
 
-      xdg.configFile = {
-        "tmuxp".source = ./sessions;
-        "fish/functions/tp.fish" = lib.mkIf config.programs.fish.enable {
-          text = ''
-            function __tmuxp_workspaces
-                for file in ~/.config/tmuxp/*.{yaml,yml,json}
-                    test -f "$file"; and path change-extension "" (path basename "$file")
-                end
-            end
+      xdg.configFile = lib.mkMerge [
+        (lib.mapAttrs' (
+          name: session:
+          lib.nameValuePair "tmuxp/${name}.json" {
+            text = builtins.toJSON ({ session_name = name; } // session);
+          }
+        ) tmuxpSessions)
+        {
+          "fish/functions/tp.fish" = lib.mkIf config.programs.fish.enable {
+            text = ''
+              function __tmuxp_workspaces
+                  for file in ~/.config/tmuxp/*.{yaml,yml,json}
+                      test -f "$file"; and path change-extension "" (path basename "$file")
+                  end
+              end
 
-            function tp --description "Load a tmuxp workspace"
-                tmuxp load $argv
-            end
+              function tp --description "Load a tmuxp workspace"
+                  tmuxp load $argv
+              end
 
-            complete -c tp -f -a "(__tmuxp_workspaces)"
-          '';
-        };
-      };
+              complete -c tp -f -a "(__tmuxp_workspaces)"
+            '';
+          };
+        }
+      ];
     };
 }

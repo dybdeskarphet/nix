@@ -135,11 +135,6 @@
             "nev" = "nvim ~/code/nix-private/env.nix";
           })
 
-          (lib.mkIf config.programs.tmux.tmuxp.enable {
-            "ned" = "tmuxp load nix";
-            "nsed" = "tmuxp load nix-private";
-          })
-
           (lib.mkIf osConfig.programs.nh.enable {
             "nbu" = "nh os boot";
             "nbun" = "nh os switch";
