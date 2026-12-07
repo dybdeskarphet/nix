@@ -97,34 +97,30 @@
         ];
       };
 
-      programs.fish.shellAbbrs = lib.mkIf config.programs.fish.enable (
-        lib.mapAttrs (_: session: "tmuxp load ${session}") tmuxpAbbrs
-      );
+      programs.fish = lib.mkIf config.programs.fish.enable {
+        shellAbbrs = lib.mapAttrs (_: session: "tmuxp load ${session}") tmuxpAbbrs;
 
-      xdg.configFile = lib.mkMerge [
-        (lib.mapAttrs' (
-          name: session:
-          lib.nameValuePair "tmuxp/${name}.json" {
-            text = builtins.toJSON ({ session_name = name; } // session);
-          }
-        ) tmuxpSessions)
-        {
-          "fish/functions/tp.fish" = lib.mkIf config.programs.fish.enable {
-            text = ''
-              function __tmuxp_workspaces
-                  for file in ~/.config/tmuxp/*.{yaml,yml,json}
-                      test -f "$file"; and path change-extension "" (path basename "$file")
-                  end
+        functions.tp = {
+          description = "Load a tmuxp workspace";
+          body = "tmuxp load $argv";
+        };
+
+        completions.tp = ''
+          function __tmuxp_workspaces
+              for file in ~/.config/tmuxp/*.{yaml,yml,json}
+                  test -f "$file"; and path change-extension "" (path basename "$file")
               end
+          end
 
-              function tp --description "Load a tmuxp workspace"
-                  tmuxp load $argv
-              end
+          complete -c tp -f -a "(__tmuxp_workspaces)"
+        '';
+      };
 
-              complete -c tp -f -a "(__tmuxp_workspaces)"
-            '';
-          };
+      xdg.configFile = lib.mapAttrs' (
+        name: session:
+        lib.nameValuePair "tmuxp/${name}.json" {
+          text = builtins.toJSON ({ session_name = name; } // session);
         }
-      ];
+      ) tmuxpSessions;
     };
 }
