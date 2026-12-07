@@ -78,6 +78,16 @@
               "False"
             ];
           };
+
+          scholarmcp = {
+            command = lib.getExe' pkgs.bun "bunx";
+            args = [
+              "-y"
+              "scholar-mcp"
+              "--transport"
+              "stdio"
+            ];
+          };
         };
 
         context = {
