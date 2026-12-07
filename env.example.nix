@@ -87,4 +87,15 @@
       # };
     };
   };
+
+  yazi = {
+    sortRules = {
+      # Per-directory sort rules injected into yazi init.lua
+      # dl = {
+      #   by = "mtime";
+      #   reverse = true;
+      #   dir_first = false;
+      # };
+    };
+  };
 }
