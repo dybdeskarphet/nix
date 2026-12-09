@@ -32,6 +32,10 @@
               "org.freedesktop.Notifications" = "talk";
               "org.kde.StatusNotifierWatcher" = "talk";
               "org.freedesktop.StatusNotifierWatcher" = "talk";
+              # Workaround for Electron 43 StatusIconLinuxDbus in bwrap (--unshare-pid -> PID 2);
+              # fixed upstream in electron/electron#53641.
+              "org.freedesktop.StatusNotifierItem-2-1" = "own";
+              "org.freedesktop.StatusNotifierItem-2-2" = "own";
             };
             bubblewrap = {
               network = true;
