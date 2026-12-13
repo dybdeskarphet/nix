@@ -29,6 +29,22 @@
         "type": "github"
       }
     },
+    "context-mode": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797170018,
+        "narHash": "sha256-IwRek4+0qHP215f6tZa5EwXzoL/ahjpaz9FC7gyRwr0=",
+        "owner": "mksglu",
+        "repo": "context-mode",
+        "rev": "227719f888e466f9299dfba807a2e1ec43d83f3e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mksglu",
+        "repo": "context-mode",
+        "type": "github"
+      }
+    },
     "elephant-community": {
       "flake": false,
       "locked": {
@@ -346,6 +362,7 @@
     },
     "root": {
       "inputs": {
+        "context-mode": "context-mode",
         "elephant-community": "elephant-community",
         "flake-file": "flake-file",
         "flake-parts": "flake-parts",

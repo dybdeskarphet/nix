@@ -6,6 +6,10 @@
   outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
 
   inputs = {
+    context-mode = {
+      url = "github:mksglu/context-mode";
+      flake = false;
+    };
     elephant-community = {
       url = "github:abenz1267/elephant-community";
       flake = false;
