@@ -6,6 +6,13 @@
       username,
       ...
     }:
+    let
+      extraFlags = [
+        "--operator=${username}"
+        "--accept-dns=false"
+        "--ssh=false"
+      ];
+    in
     {
       sops.secrets."tailscale/auth_key" = { };
 
@@ -13,10 +20,8 @@
         enable = true;
         openFirewall = true;
         authKeyFile = config.sops.secrets."tailscale/auth_key".path;
-        extraUpFlags = [
-          "--operator=${username}"
-          "--accept-dns=false"
-        ];
+        extraSetFlags = extraFlags;
+        extraUpFlags = extraFlags;
       };
     };
 }
