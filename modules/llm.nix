@@ -123,7 +123,6 @@ in
     {
       pkgs,
       lib,
-      config,
       ...
     }:
     let
@@ -151,8 +150,8 @@ in
               "Bash(nix-instantiate --parse:*)"
               "Bash(rg:*)"
               "Bash(fd:*)"
-              "Read(/nix/store/**)"
-              "Read(/run/current-system/**)"
+              "Read(//nix/store/**)"
+              "Read(//run/current-system/**)"
               "WebFetch(domain:nixos.org)"
               "WebFetch(domain:wiki.nixos.org)"
               "WebFetch(domain:github.com)"
@@ -164,11 +163,11 @@ in
             ];
             ask = [ ];
             deny = [
-              "Bash(rm -rf /:*)"
+              "Bash(rm -rf /)"
+              "Bash(rm -rf /*)"
               "Bash(sudo:*)"
-              "Edit(/etc/**)"
-              "Write(/etc/**)"
-              "Read(${config.home.homeDirectory}/.ssh/**)"
+              "Edit(//etc/**)"
+              "Read(~/.ssh/**)"
             ];
           };
 
