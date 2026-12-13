@@ -42,6 +42,7 @@
         sirikali
         gocryptfs
         matugen
+        just
       ];
 
       programs.fish.shellAbbrs = {
