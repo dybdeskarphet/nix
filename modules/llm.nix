@@ -53,8 +53,14 @@ in
       pkgs,
       lib,
       config,
+      colors,
+      colorHelpers,
       ...
     }:
+    let
+      primaryRgb = colorHelpers.hexToRgb colors.primary;
+      primaryRgbSeq = "${toString primaryRgb.r};${toString primaryRgb.g};${toString primaryRgb.b}";
+    in
     {
       programs.antigravity-cli = {
         enable = true;
@@ -113,6 +119,49 @@ in
 
         context = {
           AGENTS = sharedContext;
+        };
+      };
+
+      programs.fish = lib.mkIf config.programs.fish.enable {
+        shellAbbrs.h = "how";
+
+        functions.how = {
+          description = "Generate a shell command and put it in the prompt buffer";
+          body = ''
+            set -l effort high
+
+            while test (count $argv) -gt 0
+                switch $argv[1]
+                    case -l
+                        set effort low
+                        set -e argv[1]
+                    case -m
+                        set effort medium
+                        set -e argv[1]
+                    case -h
+                        set effort high
+                        set -e argv[1]
+                    case --
+                        set -e argv[1]
+                        break
+                    case '*'
+                        break
+                end
+            end
+
+            set -l query "$argv"
+            if test -z "$query"
+                return 1
+            end
+
+            set -l cmd (AGY_HOW_COLOR="${primaryRgbSeq}" agy-how "$effort" "$query" | string collect | string trim)
+            set -l rc $pipestatus[1]
+
+            if test $rc -eq 0 -a -n "$cmd"
+                commandline -r -- "$cmd"
+                commandline -f repaint
+            end
+          '';
         };
       };
     };
