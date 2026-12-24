@@ -190,6 +190,12 @@ in
         mutableSettings = true;
 
         settings = {
+          attribution = {
+            commit = "";
+            pr = "";
+            sessionUrl = false;
+          };
+
           permissions = {
             allow = [
               "Bash(git status:*)"
