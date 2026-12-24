@@ -296,31 +296,20 @@ in
     };
   # }}}
 
-  # AionUi {{{
-  home.aionui =
-    {
-      pkgs,
-      lib,
-      ...
-    }:
+  # T3 Code {{{
+  home.t3code =
+    { pkgs, ... }:
     let
-      aionui = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.aionui;
-    in
-    {
-      home.packages = [ aionui ];
-
-      xdg.desktopEntries.aionui = {
-        name = "AionUi";
-        genericName = "AI Agent Workspace";
-        comment = aionui.meta.description;
-        exec = lib.getExe aionui;
-        icon = "${aionui}/libexec/aionui/electron-dist/resources/app/resources/app.png";
-        terminal = false;
-        categories = [
-          "Development"
-          "Utility"
+      llmPackages = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
+      t3code = llmPackages.t3code.override {
+        providerPackages = [
+          llmPackages.claude-code
+          llmPackages.antigravity-cli
         ];
       };
+    in
+    {
+      home.packages = [ t3code.desktop ];
     };
   # }}}
 }
