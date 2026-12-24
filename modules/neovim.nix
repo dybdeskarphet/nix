@@ -7,18 +7,29 @@
 
   nixos.neovim =
     { pkgs, ... }:
-    {
-      programs.neovim = {
-        enable = true;
-        package = inputs.neovim-config.packages.${pkgs.stdenv.hostPlatform.system}.default;
-        vimAlias = true;
-        viAlias = true;
+    let
+      nvim = inputs.neovim-config.packages.${pkgs.stdenv.hostPlatform.system}.default;
+      nvimWithAliases = pkgs.symlinkJoin {
+        name = "neovim-${nvim.version or "wrapped"}";
+        paths = [ nvim ];
+        postBuild = ''
+          ln -s "$out/bin/nvim" "$out/bin/vi"
+          ln -s "$out/bin/nvim" "$out/bin/vim"
+        '';
       };
+    in
+    {
+      environment.systemPackages = [ nvimWithAliases ];
     };
 
   home.neovim =
     { pkgs, ... }:
     {
+      programs.fish.shellAliases = {
+        "svim" = "sudo nvim";
+        "nev" = "nvim ~/code/nix-private/env.nix";
+      };
+
       home.packages = with pkgs; [
         unzip
         nodejs

@@ -130,11 +130,6 @@
             "uefi" = "systemctl reboot --firmware-setup";
           }
 
-          (lib.mkIf osConfig.programs.neovim.enable {
-            "svim" = "sudo nvim";
-            "nev" = "nvim ~/code/nix-private/env.nix";
-          })
-
           (lib.mkIf osConfig.programs.nh.enable {
             "nbu" = "nh os boot";
             "nbun" = "nh os switch";
