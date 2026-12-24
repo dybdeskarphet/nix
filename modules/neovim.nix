@@ -2,58 +2,28 @@
 {
   flake-file.inputs.neovim-config = {
     url = "github:dybdeskarphet/neovim-config";
-    flake = false;
+    inputs.nixpkgs.follows = "nixpkgs";
   };
 
   nixos.neovim =
-    { config, ... }:
+    { pkgs, ... }:
     {
-      assertions = [
-        {
-          assertion = config.programs.nix-ld.enable;
-          message = "neovim needs programs.nix-ld.enable to be enabled";
-        }
-      ];
-
       programs.neovim = {
         enable = true;
+        package = inputs.neovim-config.packages.${pkgs.stdenv.hostPlatform.system}.default;
         vimAlias = true;
         viAlias = true;
       };
     };
 
   home.neovim =
-    { pkgs, lib, ... }:
+    { pkgs, ... }:
     {
-      xdg.configFile."nvim" = {
-        source = lib.cleanSourceWith {
-          src = inputs.neovim-config;
-          filter = path: _type: baseNameOf path != "nvim-pack-lock.json";
-        };
-        recursive = true;
-      };
-
       home.packages = with pkgs; [
-        # general
         unzip
-        ripgrep
-        fd
-
-        # treesitter & mason
-        gcc
-        gnumake
         nodejs
         python3
         dotnet-sdk_10
-        tree-sitter
-
-        # nix lsp
-        nixd
-        nixfmt
-
-        # markdown
-        pandoc
-        typst
       ];
     };
 }

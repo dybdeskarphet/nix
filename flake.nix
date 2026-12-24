@@ -30,7 +30,7 @@
     };
     neovim-config = {
       url = "github:dybdeskarphet/neovim-config";
-      flake = false;
+      inputs.nixpkgs.follows = "nixpkgs";
     };
     nix-index-database = {
       url = "github:nix-community/nix-index-database";
