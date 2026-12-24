@@ -295,6 +295,34 @@ in
       };
     };
   # }}}
+
+  # AionUi {{{
+  home.aionui =
+    {
+      pkgs,
+      lib,
+      ...
+    }:
+    let
+      aionui = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.aionui;
+    in
+    {
+      home.packages = [ aionui ];
+
+      xdg.desktopEntries.aionui = {
+        name = "AionUi";
+        genericName = "AI Agent Workspace";
+        comment = aionui.meta.description;
+        exec = lib.getExe aionui;
+        icon = "${aionui}/libexec/aionui/electron-dist/resources/app/resources/app.png";
+        terminal = false;
+        categories = [
+          "Development"
+          "Utility"
+        ];
+      };
+    };
+  # }}}
 }
 
 # -- vim: fdm=marker fdl=0

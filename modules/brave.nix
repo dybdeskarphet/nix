@@ -20,10 +20,6 @@
           name = "Gemini";
           url = "https://gemini.google.com";
         }
-        {
-          name = "Open WebUI";
-          url = "http://127.0.0.1:8080";
-        }
       ];
 
       initialPrefs = pkgs.writeText "initial_preferences" (
