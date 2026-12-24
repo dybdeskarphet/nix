@@ -6,20 +6,38 @@
   };
 
   nixos.neovim =
-    { pkgs, ... }:
-    let
-      nvim = inputs.neovim-config.packages.${pkgs.stdenv.hostPlatform.system}.default;
-      nvimWithAliases = pkgs.symlinkJoin {
-        name = "neovim-${nvim.version or "wrapped"}";
-        paths = [ nvim ];
-        postBuild = ''
-          ln -s "$out/bin/nvim" "$out/bin/vi"
-          ln -s "$out/bin/nvim" "$out/bin/vim"
-        '';
-      };
-    in
+    { config, ... }:
     {
-      environment.systemPackages = [ nvimWithAliases ];
+      imports = [ inputs.neovim-config.nixosModules.default ];
+
+      programs.neovim-config = {
+        enable = true;
+        viAlias = true;
+        vimAlias = true;
+        defaultEditor = false;
+        browser = "brave --new-window";
+        pdfViewer = "zathura";
+        latexCompiler = "latexrun";
+        pythonRepl.enable = true;
+        ai = {
+          agy.enable = true;
+          claudeCode.enable = true;
+          copilot.enable = true;
+        };
+        nixd = {
+          flake = "(builtins.getFlake (toString ./.))";
+          system = null;
+          hostname = config.networking.hostName;
+          homeManager.enable = true;
+        };
+        locale = {
+          spelllang = "tr";
+          pandocLang = "tr-TR";
+          paperSize = "a4";
+          mainFont = "Libertinus Serif";
+        };
+        nerdFont.enable = true;
+      };
     };
 
   home.neovim =
