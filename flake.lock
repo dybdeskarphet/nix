@@ -238,22 +238,6 @@
         "type": "github"
       }
     },
-    "markdown-preview-nvim": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1795859408,
-        "narHash": "sha256-NLGxPchS3GDul//4v81IQdr7lMNwAif7HJGKnWVmRSg=",
-        "owner": "sammaji",
-        "repo": "markdown-preview.nvim",
-        "rev": "89c74770e585bf0bd9863892b1e6c3a98a0e610a",
-        "type": "github"
-      },
-      "original": {
-        "owner": "sammaji",
-        "repo": "markdown-preview.nvim",
-        "type": "github"
-      }
-    },
     "md-pdf-nvim": {
       "flake": false,
       "locked": {
@@ -289,7 +273,6 @@
     "neovim-config": {
       "inputs": {
         "easytables-nvim": "easytables-nvim",
-        "markdown-preview-nvim": "markdown-preview-nvim",
         "md-pdf-nvim": "md-pdf-nvim",
         "min-nvim": "min-nvim",
         "nixpkgs": [
@@ -298,11 +281,11 @@
         "vim-mediawiki": "vim-mediawiki"
       },
       "locked": {
-        "lastModified": 1798086654,
-        "narHash": "sha256-M5PhjSvMOgdLdPOp4WxzdcrJiqOtwHsA3ykcUI16bpU=",
+        "lastModified": 1798148743,
+        "narHash": "sha256-9GsdPOiCbpByZJfFm900DwEOgzbFvTXq8hjRXwYWBdE=",
         "owner": "dybdeskarphet",
         "repo": "neovim-config",
-        "rev": "80004504e83d293a9ad705f53cfec8ac5a258152",
+        "rev": "c5c2cf45c95538189d6b63ed5f329fa2d4aad400",
         "type": "github"
       },
       "original": {
