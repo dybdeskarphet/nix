@@ -281,11 +281,11 @@
         "vim-mediawiki": "vim-mediawiki"
       },
       "locked": {
-        "lastModified": 1798150033,
-        "narHash": "sha256-GlFmFlCrQslR7DpGcHpCKWC1NW/gdUvNw1wws8a55vM=",
+        "lastModified": 1798150533,
+        "narHash": "sha256-JzztZDnCenhxkase4rDchCODgh51uqxdgd4PQUSgkJ8=",
         "owner": "dybdeskarphet",
         "repo": "neovim-config",
-        "rev": "550ba2071c8ac80b306b6e8a126d2e9caf969653",
+        "rev": "df7ce75ec2495d9ff638e1976441b1192cc83488",
         "type": "github"
       },
       "original": {
