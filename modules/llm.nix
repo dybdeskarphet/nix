@@ -181,6 +181,7 @@ in
       home.packages = [
         pkgs.nodejs
         llmPackages.ccstatusline
+        llmPackages.claude-agent-acp
       ];
 
       programs.claude-code = {
