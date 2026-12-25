@@ -16,11 +16,22 @@ in
     }:
     let
       llmPackages = common.mkLlmPackages inputs pkgs;
+
+      pythonEnv = pkgs.python3.withPackages (p: [ p.pyyaml ]);
+      gooseCatalog = pkgs.writeScriptBin "goose-catalog" ''
+        #!${pythonEnv}/bin/python3
+        ${builtins.readFile ./goose-catalog.py}
+      '';
+      catalogBin = lib.getExe gooseCatalog;
+      fzf = lib.getExe pkgs.fzf;
     in
     {
       imports = [ inputs.goose.homeManagerModules.goose ];
 
-      home.packages = [ llmPackages.claude-agent-acp ];
+      home.packages = [
+        llmPackages.claude-agent-acp
+        gooseCatalog
+      ];
 
       home.file = lib.mapAttrs' (
         name: src: lib.nameValuePair ".agents/skills/${name}" { source = src; }
@@ -92,7 +103,104 @@ in
       };
 
       programs.fish = lib.mkIf config.programs.fish.enable {
-        shellAbbrs.gs = "goose session";
+        functions = {
+          gs = {
+            description = "Start a Goose session with optional [provider] [model] [effort]";
+            body = ''
+              set -l positional
+              set -l extra
+
+              while test (count $argv) -gt 0
+                  switch $argv[1]
+                      case --
+                          set -e argv[1]
+                          set extra $argv
+                          break
+                      case '-*'
+                          set extra $argv
+                          break
+                      case '*'
+                          if test (count $positional) -lt 3
+                              set -a positional $argv[1]
+                              set -e argv[1]
+                          else
+                              set extra $argv
+                              break
+                          end
+                  end
+              end
+
+              if test (count $positional) -ge 1
+                  set -fx GOOSE_PROVIDER $positional[1]
+              end
+              if test (count $positional) -ge 2
+                  set -fx GOOSE_MODEL $positional[2]
+              end
+              if test (count $positional) -ge 3
+                  set -fx GOOSE_THINKING_EFFORT $positional[3]
+              end
+
+              goose session $extra
+            '';
+          };
+
+          gsi = {
+            description = "Interactively pick Goose provider, model, and effort with fzf";
+            body = ''
+              if test (count $argv) -gt 0; and contains -- $argv[1] -r --refresh
+                  ${catalogBin} refresh
+                  or return 1
+                  set -e argv[1]
+              end
+
+              set -l provider (${catalogBin} providers | ${fzf} --prompt="provider> " --height=~40% --reverse)
+              or return 1
+
+              set -l model_line (${catalogBin} models "$provider" --with-names | ${fzf} --delimiter="\t" --with-nth=1,2 --prompt="model ($provider)> " --height=~40% --reverse)
+              or return 1
+              set -l model (string split \t -- "$model_line")[1]
+
+              set -l efforts (${catalogBin} efforts "$provider" --with-names)
+              if test (count $efforts) -gt 0
+                  set -l effort_line (printf '%s\n' $efforts | ${fzf} --delimiter="\t" --with-nth=1,2 --prompt="effort ($provider/$model)> " --height=~40% --reverse)
+                  or return 1
+                  set -l effort (string split \t -- "$effort_line")[1]
+                  gs "$provider" "$model" "$effort" $argv
+              else
+                  gs "$provider" "$model" $argv
+              end
+            '';
+          };
+        };
+
+        completions.gs = ''
+          function __gs_pos_tokens
+              set -l tokens (commandline -opc)
+              set -e tokens[1]
+              for tok in $tokens
+                  if test "$tok" = --; or string match -qr '^-' -- "$tok"
+                      break
+                  end
+                  printf '%s\n' "$tok"
+              end
+          end
+
+          function __gs_models
+              set -l pos (__gs_pos_tokens)
+              test (count $pos) -ge 1; or return
+              ${catalogBin} models "$pos[1]" --with-names --no-refresh
+          end
+
+          function __gs_efforts
+              set -l pos (__gs_pos_tokens)
+              test (count $pos) -ge 1; or return
+              ${catalogBin} efforts "$pos[1]" --with-names --no-refresh
+          end
+
+          complete -c gs -f -n 'test (count (__gs_pos_tokens)) -eq 0' -a '(${catalogBin} providers --no-refresh)'
+          complete -c gs -f -n 'test (count (__gs_pos_tokens)) -eq 1' -a '(__gs_models)'
+          complete -c gs -f -n 'test (count (__gs_pos_tokens)) -eq 2' -a '(__gs_efforts)'
+        '';
       };
     };
 }
