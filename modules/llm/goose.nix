@@ -31,19 +31,23 @@ in
         package = inputs.goose.packages.${pkgs.stdenv.hostPlatform.system}.goose-cli;
         mutableSettings = true;
 
-        hints = common.sharedContext;
+        hints = ''
+          ${common.sharedContext}- Format chat replies as plain text for a raw terminal: do not use **bold**, _italic_, markdown headings, or unnecessary inline backticks in prose; use fenced code blocks only for multi-line code or commands.
+        '';
         inherit recipes;
 
         settings = {
           GOOSE_CLI_THEME = "ansi";
           GOOSE_CLI_DARK_THEME = "base16-256";
-          GOOSE_CLI_MIN_PRIORITY = 0.2;
+          GOOSE_CLI_MIN_PRIORITY = 0.0;
           GOOSE_SHOW_FULL_OUTPUT = false;
           GOOSE_CLI_SHOW_COST = true;
+          GOOSE_CLI_SHOW_THINKING = true;
           GOOSE_CLI_BELL = true;
           GOOSE_CLI_NEWLINE_KEY = "j";
           GOOSE_PROMPT_EDITOR = "nvim";
           GOOSE_PROMPT_EDITOR_ALWAYS = false;
+          GOOSE_THINKING_EFFORT = "high";
           GOOSE_MODE = "approve";
 
           active_provider = "claude-acp";
