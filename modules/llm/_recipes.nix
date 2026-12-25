@@ -20,6 +20,33 @@
     ];
   };
 
+  commit = {
+    version = "1.0.0";
+    title = "Atomic Git Commits";
+    description = "Group uncommitted changes into clean, logical, signed atomic commits";
+    instructions = ''
+      Create clean, logical, atomic git commits for uncommitted changes in the current repository.
+      Steps:
+      1. Inspect `git status`, `git diff`, untracked files, and `git log -n 10 --oneline` to match the repository's commit message style (e.g. conventional commits).
+      2. Check for secrets, credentials, or unintended files before staging—do not commit plaintext secrets.
+      3. Group related changes into self-contained atomic commits (split unrelated files or hunks cleanly so each commit makes sense on its own; in Nix repos, keep flake.nix/flake.lock updates with the modules that require them).
+      4. Commit normally respecting git hooks and commit signing—never use `--no-verify`, `--no-gpg-sign`, or `--amend` unless explicitly asked, and never push unless explicitly asked.
+      5. Finish by showing `git status -s` and `git log` for the commits created.
+    '';
+    prompt = ''
+      Commit changes atomically (scope: {{ scope }}).
+    '';
+    parameters = [
+      {
+        key = "scope";
+        input_type = "string";
+        requirement = "optional";
+        default = "all uncommitted changes";
+        description = "Optional paths or instructions to scope the commits";
+      }
+    ];
+  };
+
   audit = {
     version = "1.0.0";
     title = "Pre-commit Repo Audit";
