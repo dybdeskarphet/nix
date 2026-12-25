@@ -1,4 +1,5 @@
 IP="${TABLET_CAM_IP:-}"
+SERIAL="${TABLET_CAM_SERIAL:-}"
 FACING="${TABLET_CAM_FACING:-}"
 RUNTIME_DIR="${XDG_RUNTIME_DIR:-/tmp}"
 PID_FILE="$RUNTIME_DIR/tablet-cam.pid"
@@ -25,7 +26,41 @@ find_sink() {
   return 1
 }
 
-resolve_endpoint() {
+resolve_usb() {
+  local devices
+  devices=$(adb devices -l 2>/dev/null || true)
+
+  local serial
+  serial=$(printf '%s\n' "$devices" | awk -v target="$SERIAL" '
+    $0 ~ /(^|[[:space:]])usb:/ && $2 == "device" && (target == "" || $1 == target) {
+      print $1
+      exit
+    }
+  ')
+  if [ -n "$serial" ]; then
+    printf '%s\n' "$serial"
+    return 0
+  fi
+
+  local unauth
+  unauth=$(printf '%s\n' "$devices" | awk -v target="$SERIAL" '
+    $0 ~ /(^|[[:space:]])usb:/ && $2 == "unauthorized" && (target == "" || $1 == target) {
+      print $1
+      exit
+    }
+  ')
+  if [ -n "$unauth" ]; then
+    return 2
+  fi
+
+  return 1
+}
+
+resolve_wifi() {
+  if ! command -v avahi-browse >/dev/null 2>&1; then
+    return 0
+  fi
+
   avahi-browse -rtp _adb-tls-connect._tcp 2>/dev/null | awk -F';' -v ip="$IP" '
     $1 == "=" && $3 == "IPv4" && (ip == "" || $8 == ip) {
       print $8 ":" $9
@@ -77,25 +112,37 @@ start_cam() {
     return 1
   fi
 
-  local endpoint
-  endpoint=$(resolve_endpoint)
-  if [ -z "$endpoint" ]; then
-    if [ -n "$IP" ]; then
-      notify "wireless debugging not found at $IP"
-    else
-      notify "no wireless debugging device found via avahi"
-    fi
-    return 1
-  fi
+  local target=""
+  local transport=""
+  local usb_rc=0
 
-  adb connect "$endpoint" >/dev/null 2>&1 || true
-  if ! adb -s "$endpoint" get-state >/dev/null 2>&1; then
-    notify "failed to connect adb at $endpoint"
+  target=$(resolve_usb) || usb_rc=$?
+  if [ "$usb_rc" -eq 0 ] && [ -n "$target" ]; then
+    transport="usb"
+  elif [ "$usb_rc" -eq 2 ]; then
+    notify "usb device unauthorized (accept prompt on tablet)"
     return 1
+  else
+    target=$(resolve_wifi)
+    if [ -z "$target" ]; then
+      if [ -n "$IP" ]; then
+        notify "no usb device or wireless debugging at $IP"
+      else
+        notify "no usb or wireless debugging device found"
+      fi
+      return 1
+    fi
+
+    adb connect "$target" >/dev/null 2>&1 || true
+    if ! adb -s "$target" get-state >/dev/null 2>&1; then
+      notify "failed to connect adb at $target"
+      return 1
+    fi
+    transport="wifi"
   fi
 
   local scrcpy_args=(
-    -s "$endpoint"
+    -s "$target"
     --video-source=camera
     --no-window
     --v4l2-sink="$sink"
@@ -116,7 +163,7 @@ start_cam() {
   fi
 
   printf '%s\n' "$pid" >"$PID_FILE"
-  notify "started ($endpoint -> $sink)"
+  notify "started ($transport: $target -> $sink)"
 }
 
 case "${1:-toggle}" in

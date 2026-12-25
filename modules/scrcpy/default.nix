@@ -19,37 +19,37 @@
         '';
       };
 
-      hasTabletCamDeps =
-        osConfig.services.avahi.enable && builtins.elem "v4l2loopback" osConfig.boot.kernelModules;
+      hasV4l2Loopback = builtins.elem "v4l2loopback" osConfig.boot.kernelModules;
+      hasAvahi = osConfig.services.avahi.enable;
 
       tabletCam = pkgs.writeShellApplication {
         name = "tablet-cam";
         runtimeInputs = [
           scrcpyPkg
           pkgs.android-tools
-          pkgs.avahi
           pkgs.libnotify
           pkgs.gawk
           pkgs.procps
           pkgs.gnugrep
           pkgs.coreutils
           pkgs.util-linux
-        ];
+        ]
+        ++ lib.optional hasAvahi pkgs.avahi;
         text = builtins.readFile ./tablet-cam.sh;
       };
     in
     {
       warnings = lib.optional (
-        !hasTabletCamDeps
-      ) "scrcpy: services.avahi & v4l2loopback is disabled, skipping integration";
+        !hasV4l2Loopback
+      ) "scrcpy: v4l2loopback is disabled, skipping tablet-cam integration";
 
       home.packages = [
         scrcpyPkg
         pkgs.android-tools
       ]
-      ++ lib.optional hasTabletCamDeps tabletCam;
+      ++ lib.optional hasV4l2Loopback tabletCam;
 
-      xdg.configFile."elephant/menus/scrcpy.toml" = lib.mkIf hasTabletCamDeps {
+      xdg.configFile."elephant/menus/scrcpy.toml" = lib.mkIf hasV4l2Loopback {
         source = (pkgs.formats.toml { }).generate "scrcpy.toml" {
           name = "scrcpy";
           name_pretty = "Scrcpy";
