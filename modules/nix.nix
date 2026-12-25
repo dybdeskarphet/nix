@@ -30,6 +30,10 @@
         connect-timeout = 5;
         stalled-download-timeout = 10;
         download-buffer-size = 128 * 1024 * 1024;
+        extra-substituters = [ "https://dybdeskarphet.cachix.org" ];
+        extra-trusted-public-keys = [
+          "dybdeskarphet.cachix.org-1:UaYEB7vtJsZOZBQPDy/wz7BPwadZhUsTrafpsqO3eaY="
+        ];
         allowed-users = [
           "@wheel"
           username
