@@ -473,11 +473,11 @@
     "private": {
       "flake": false,
       "locked": {
-        "lastModified": 1798230942,
-        "narHash": "sha256-IVTxDzpmpZ3zpBagskvz3KeuLi/oQg5coZ+lMr3oNoE=",
+        "lastModified": 1798237037,
+        "narHash": "sha256-ATf/JyiOX3QOfGpCoFL9XHR0aLPy6cFccfztYVWFoCQ=",
         "ref": "refs/heads/main",
-        "rev": "e1bb6cbaa5bd1f19c48f7db5eac6392ce0705efd",
-        "revCount": 11,
+        "rev": "50a8a64558ec1dbd7e0ea8d74bd9dfb41c240098",
+        "revCount": 12,
         "type": "git",
         "url": "ssh://git@github.com/dybdeskarphet/nix-private"
       },
