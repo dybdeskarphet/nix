@@ -43,7 +43,11 @@ in
         mutableSettings = true;
 
         hints = ''
-          ${common.sharedContext}- Format chat replies as plain text for a raw terminal: do not use **bold**, _italic_, markdown headings, or unnecessary inline backticks in prose; use fenced code blocks only for multi-line code or commands.
+          ${common.sharedContext}- Format chat replies as plain text for a raw terminal:
+            - Do not use markdown formatting: no **bold**, _italic_, # headings, > blockquotes, markdown tables, or inline backticks in prose.
+            - Write file paths, URLs, and line references as plain text (e.g. path/to/file.nix:42), never as markdown links like [label](file://...) or [label](https://...).
+            - Use fenced code blocks only for multi-line code or commands.
+            - Use plain ASCII freely for structure and readability (e.g. -, *, ->, =>, |, +, =, dividers, trees, boxes, and diagrams) instead of Unicode emojis or decorative symbols.
         '';
         inherit recipes;
 
@@ -52,7 +56,7 @@ in
           GOOSE_CLI_DARK_THEME = "base16-256";
           GOOSE_CLI_MIN_PRIORITY = 0.0;
           GOOSE_SHOW_FULL_OUTPUT = false;
-          GOOSE_CLI_SHOW_COST = true;
+          GOOSE_CLI_SHOW_COST = false;
           GOOSE_CLI_SHOW_THINKING = true;
           GOOSE_CLI_BELL = true;
           GOOSE_CLI_NEWLINE_KEY = "j";
