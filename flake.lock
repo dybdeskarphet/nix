@@ -194,11 +194,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1798228010,
-        "narHash": "sha256-KgLcCaqXby3p6o+WdqzCpp3r0yNf7JGA3iP2nlNSfqU=",
+        "lastModified": 1798253691,
+        "narHash": "sha256-GbqLTq2Hryy8Zb3OE7K5xf5I75hN8bI3x9XQplmZ718=",
         "owner": "dybdeskarphet",
         "repo": "goose",
-        "rev": "332b439a86b9a1de8b5cfa95045f9883dfea7b47",
+        "rev": "be0bd964441b3143c3139be51007fcd57d8c3823",
         "type": "github"
       },
       "original": {
