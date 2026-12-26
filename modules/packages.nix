@@ -44,6 +44,7 @@
         matugen
         just
         gws
+        google-cloud-sdk
       ];
 
       programs.fish.shellAbbrs = {
