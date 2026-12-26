@@ -43,6 +43,7 @@
         gocryptfs
         matugen
         just
+        gws
       ];
 
       programs.fish.shellAbbrs = {
