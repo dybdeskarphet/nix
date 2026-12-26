@@ -49,6 +49,8 @@ in
     - Clarify ambiguous intent briefly before acting instead of guessing.
     - Do not create or edit files unless explicitly asked; answer and discuss in chat when a prompt is exploratory.
     - Read relevant local files, configs, and errors before proposing fixes, and keep responses concise and unembellished.
+    - Behind the MCP gateway: nixos (options/packages/flakes), context7 (library docs), github (repos/issues/PRs/actions), zotero, scholarmcp, serena, fetch, memory. Use the right tool for the task—check the gateway when a backend genuinely fits better than ad-hoc shell/web calls.
+    - Use context-mode (ctx_execute/ctx_search) when filtering or summarizing large outputs (logs, big JSON, long files/diffs); keep normal read/shell tools for small operations.
   '';
 
   mkLlmPackages = inputs: pkgs: inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
@@ -72,7 +74,7 @@ in
           IFS= read -r GITHUB_PERSONAL_ACCESS_TOKEN < "$token_file"
           export GITHUB_PERSONAL_ACCESS_TOKEN="''${GITHUB_PERSONAL_ACCESS_TOKEN%$'\r'}"
         fi
-        exec ${lib.getExe pkgs.github-mcp-server} stdio "$@"
+        exec ${lib.getExe pkgs.github-mcp-server} stdio --toolsets=default,actions "$@"
       '';
 
       mkBackend =
