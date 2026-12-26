@@ -84,6 +84,7 @@ binds {
     Alt+Shift+S hotkey-overlay-title="Take a screenshot by selection" { spawn "screenshot" "select"; }
     Mod+Shift+S hotkey-overlay-title="Take a full screenshot" { spawn "screenshot" "full"; }
     Mod+Alt+Shift+S hotkey-overlay-title="Take a screenshot of the window" { spawn "screenshot" "window"; }
+    Print hotkey-overlay-title="Take a screenshot of the window" { spawn "screenshot" "window"; }
     Mod+Shift+O hotkey-overlay-title="Use OCR by selection" { spawn "screenshot" "ocr"; }
 
     // FN Keys
@@ -101,6 +102,8 @@ binds {
     XF86AudioMicMute allow-when-locked=true { spawn-sh "volumectl -m -a toggle-mute && pkill -RTMIN+5 waybar"; }
     XF86HomePage allow-when-locked=true { spawn-sh "volumectl -m -a toggle-mute && pkill -RTMIN+5 waybar"; }
     XF86Launch4 { spawn-sh "pkill -SIGUSR1 waybar"; }
+    XF86Search hotkey-overlay-title="Open application launcher" { spawn-sh "nc -U \"$XDG_RUNTIME_DIR/walker/walker.sock\" </dev/null"; }
+    Alt+Shift+XF86TouchpadOff { spawn "t3code-desktop"; }
 
     // TKL Extras
     ISO_Level3_Shift+K allow-when-locked=true { spawn-sh "volumectl -a -m toggle-mute && pkill -RTMIN+5 waybar"; }
