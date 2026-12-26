@@ -54,6 +54,15 @@ in
         settings = {
           GOOSE_CLI_THEME = "ansi";
           GOOSE_CLI_DARK_THEME = "base16-256";
+          GOOSE_CLI_MARKDOWN_RENDERER = {
+            command = lib.getExe pkgs.glow;
+            tool_args = [
+              "-s"
+              "dark"
+              "-w"
+              "0"
+            ];
+          };
           GOOSE_CLI_MIN_PRIORITY = 0.0;
           GOOSE_SHOW_FULL_OUTPUT = false;
           GOOSE_CLI_SHOW_COST = false;
