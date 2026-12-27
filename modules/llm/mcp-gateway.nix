@@ -121,6 +121,12 @@ in
           cache_ttl = "5m";
         };
 
+        # Workaround for mcp-gateway v3.5.1: governor/quanta's raw-TSC clock can
+        # wedge the default rate limiter after TSC warp/suspend, and ops.rs
+        # misreports refusals as CircuitOpen (upstream #1101, #4628). Remove on
+        # 4.x where #5839 retires rate_limit.enabled and drops the hidden default.
+        failsafe.rate_limit.enabled = false;
+
         inherit backends;
       };
 
