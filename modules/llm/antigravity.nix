@@ -31,6 +31,7 @@ in
           allowNonWorkspaceAccess = false;
           toolPermission = "request-review";
           artifactReviewPolicy = "asks-for-review";
+          notifications = true;
         };
 
         permissions = common.mkAntigravityPermissions config.home.homeDirectory;

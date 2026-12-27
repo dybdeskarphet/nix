@@ -27,6 +27,16 @@ in
           extensionToLanguage = lib.concatMapAttrs (lang: exts: lib.genAttrs exts (_: lang)) langs;
         }
         // lib.optionalAttrs (args != [ ]) { inherit args; };
+
+      notifyScript = pkgs.writeShellScript "claude-notify" ''
+        payload="$(cat || true)"
+        escape='gsub("&"; "&amp;") | gsub("<"; "&lt;") | gsub(">"; "&gt;")'
+        title="$(printf '%s' "$payload" | ${lib.getExe pkgs.jq} -r "(.title // \"Action required\") | $escape" 2>/dev/null || true)"
+        message="$(printf '%s' "$payload" | ${lib.getExe pkgs.jq} -r "(.message // \"Claude Code needs your attention.\") | $escape" 2>/dev/null || true)"
+        [ -n "$title" ] || title="Action required"
+        [ -n "$message" ] || message="Claude Code needs your attention."
+        exec ${lib.getExe' pkgs.libnotify "notify-send"} -a "Claude Code" -i dialog-question -- "$title" "$message"
+      '';
     in
     {
       home.packages = [
@@ -55,6 +65,18 @@ in
             padding = 0;
             refreshInterval = 10;
           };
+
+          hooks.Notification = [
+            {
+              matcher = "permission_prompt|elicitation_dialog";
+              hooks = [
+                {
+                  type = "command";
+                  command = toString notifyScript;
+                }
+              ];
+            }
+          ];
         };
 
         plugins.context-mode = "${inputs.context-mode}/plugins/claude-code";
