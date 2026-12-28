@@ -42,6 +42,7 @@
         sirikali
         gocryptfs
         matugen
+        radeontop
         just
         gws
         google-cloud-sdk
