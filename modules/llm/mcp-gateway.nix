@@ -127,6 +127,46 @@ in
         # 4.x where #5839 retires rate_limit.enabled and drops the hidden default.
         failsafe.rate_limit.enabled = false;
 
+        default_routing_profile = "default";
+
+        routing_profiles = {
+          default = {
+            description = "All backends (unrestricted)";
+          };
+
+          research = {
+            description = "Literature search, Zotero library, web fetching, and memory";
+            allow_backends = [
+              "zotero"
+              "scholarmcp"
+              "fetch"
+              "memory"
+            ];
+          };
+
+          nix = {
+            description = "NixOS/Home Manager lookups, GitHub, library docs, web fetching, and memory";
+            allow_backends = [
+              "nixos"
+              "github"
+              "context7"
+              "fetch"
+              "memory"
+            ];
+          };
+
+          coding = {
+            description = "Semantic code navigation, library docs, GitHub, web fetching, and memory";
+            allow_backends = [
+              "serena"
+              "context7"
+              "github"
+              "fetch"
+              "memory"
+            ];
+          };
+        };
+
         inherit backends;
       };
 
