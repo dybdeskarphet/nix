@@ -562,11 +562,11 @@
     "yazi-plugins": {
       "flake": false,
       "locked": {
-        "lastModified": 1788903535,
-        "narHash": "sha256-wVp8xLhHmVgBi8pEHQJlPefLlnd1j5CJNWeoV/xEeCc=",
+        "lastModified": 1798478492,
+        "narHash": "sha256-p0WTKuSPrE2dlwHKlU5L09Z+qiR1A2PK661nWLBVNFE=",
         "owner": "dybdeskarphet",
         "repo": "yazi-plugins",
-        "rev": "1c5e441085c8c8ea2168a29c94363c6f7938edb2",
+        "rev": "3773cde3aa9bbea4b2c5d1da5281ed4a5a091229",
         "type": "github"
       },
       "original": {
