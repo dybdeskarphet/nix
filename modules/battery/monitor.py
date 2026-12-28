@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Event-driven Battery & Bluetooth monitor (UPower + BlueZ D-Bus)."""
+"""Event-driven critical PC battery (4%) & Bluetooth peripheral battery monitor (UPower + BlueZ D-Bus)."""
 
 import subprocess
 from gi.repository import GLib
@@ -12,11 +12,9 @@ UPOWER_FULL = 4
 UPOWER_LAPTOP_BATTERY = 2
 UPOWER_PERIPHERALS = {5, 6, 7, 8, 20}  # mouse, keyboard, headset, etc.
 
-# (max_percent, urgency, message, dim_and_beep) — checked most severe first
+# (max_percent, urgency, message, dim_and_beep) — Island handles normal low-battery alerts
 PC_RULES = [
     (4, "critical", "device is about to hibernate!", True),
-    (5, "critical", "device may shut down in a few minutes.", False),
-    (15, "normal", "plug in your device!", False),
 ]
 
 BT_RULES = [

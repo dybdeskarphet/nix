@@ -20,7 +20,7 @@
 
       systemd.user.services.battery-monitor = {
         Unit = {
-          Description = "Battery & Bluetooth monitor daemon";
+          Description = "Critical battery (4%) & Bluetooth battery monitor daemon";
           After = [ "graphical-session.target" ];
           PartOf = [ "graphical-session.target" ];
         };
