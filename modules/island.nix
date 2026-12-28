@@ -26,6 +26,19 @@
           @define-color island_warning @tertiary;
           @define-color island_surface @surface_container_high;
           @define-color island_surface_hover @surface_container_highest;
+          @define-color island_border alpha(@outline_variant, 0.35);
+
+          .pill,
+          .tile:not(.slider):not(.list),
+          .pill-slider:not(.card-bar),
+          .entry,
+          .group {
+              border: 1px solid @island_border;
+          }
+
+          .group .entry {
+              border: none;
+          }
         '';
 
         settings = {
