@@ -88,34 +88,34 @@ binds {
     Mod+Shift+O hotkey-overlay-title="Use OCR by selection" { spawn "screenshot" "ocr"; }
 
     // FN Keys
-    XF86AudioLowerVolume allow-when-locked=true hotkey-overlay-title="Volume down" { spawn "volumectl" "-u" "down"; }
-    XF86AudioRaiseVolume allow-when-locked=true hotkey-overlay-title="Volume up" { spawn "volumectl" "-u" "up"; }
-    XF86AudioMute allow-when-locked=true { spawn "volumectl" "toggle-mute"; }
+    XF86AudioLowerVolume allow-when-locked=true hotkey-overlay-title="Volume down" { spawn "island" "set" "volume" "-5"; }
+    XF86AudioRaiseVolume allow-when-locked=true hotkey-overlay-title="Volume up" { spawn "island" "set" "volume" "+5"; }
+    XF86AudioMute allow-when-locked=true { spawn "island" "run" "volume" "toggle"; }
     XF86AudioPlay allow-when-locked=true { spawn "playerctl" "play-pause"; }
     XF86AudioStop allow-when-locked=true { spawn "playerctl" "stop"; }
     XF86AudioNext allow-when-locked=true { spawn "playerctl" "next"; }
     XF86AudioPrev allow-when-locked=true { spawn "playerctl" "previous"; }
-    XF86MonBrightnessUp allow-when-locked=true hotkey-overlay-title="Brightness up" { spawn "lightctl" "up"; }
-    XF86MonBrightnessDown allow-when-locked=true hotkey-overlay-title="Brightness down" { spawn "lightctl" "down"; }
-    Mod+XF86MonBrightnessUp allow-when-locked=true hotkey-overlay-title=null { spawn "lightctl" "set" "100"; }
-    Mod+XF86MonBrightnessDown allow-when-locked=true hotkey-overlay-title=null { spawn "lightctl" "set" "0"; }
-    XF86AudioMicMute allow-when-locked=true { spawn-sh "volumectl -m -a toggle-mute && pkill -RTMIN+5 waybar"; }
-    XF86HomePage allow-when-locked=true { spawn-sh "volumectl -m -a toggle-mute && pkill -RTMIN+5 waybar"; }
-    XF86Launch4 { spawn-sh "pkill -SIGUSR1 waybar"; }
+    XF86MonBrightnessUp allow-when-locked=true hotkey-overlay-title="Brightness up" { spawn "island" "set" "brightness" "+5"; }
+    XF86MonBrightnessDown allow-when-locked=true hotkey-overlay-title="Brightness down" { spawn "island" "set" "brightness" "-5"; }
+    Mod+XF86MonBrightnessUp allow-when-locked=true hotkey-overlay-title=null { spawn "island" "set" "brightness" "100"; }
+    Mod+XF86MonBrightnessDown allow-when-locked=true hotkey-overlay-title=null { spawn "island" "set" "brightness" "0"; }
+    XF86AudioMicMute allow-when-locked=true { spawn "island" "run" "microphone" "toggle"; }
+    XF86HomePage allow-when-locked=true { spawn "island" "run" "microphone" "toggle"; }
+    XF86Launch4 { spawn "island" "toggle"; }
     XF86Search hotkey-overlay-title="Open application launcher" { spawn-sh "nc -U \"$XDG_RUNTIME_DIR/walker/walker.sock\" </dev/null"; }
     Alt+Shift+XF86TouchpadOff { spawn "t3code-desktop"; }
 
     // TKL Extras
-    ISO_Level3_Shift+K allow-when-locked=true { spawn-sh "volumectl -a -m toggle-mute && pkill -RTMIN+5 waybar"; }
-    ISO_Level3_Shift+L allow-when-locked=true { spawn "volumectl" "-m" "up"; }
-    ISO_Level3_Shift+J allow-when-locked=true { spawn "volumectl" "-m" "down"; }
+    ISO_Level3_Shift+K allow-when-locked=true { spawn "island" "run" "microphone" "toggle"; }
+    ISO_Level3_Shift+L allow-when-locked=true { spawn "island" "set" "microphone" "+5"; }
+    ISO_Level3_Shift+J allow-when-locked=true { spawn "island" "set" "microphone" "-5"; }
 
     // More Extras
     Mod+Right allow-when-locked=true { spawn "playerctl" "next"; }
     Mod+Left allow-when-locked=true { spawn "playerctl" "previous"; }
     Mod+Down allow-when-locked=true { spawn "playerctl" "play-pause"; }
 
-    Mod+Space hotkey-overlay-title="Close the latest notification" { spawn "makoctl" "dismiss"; }
-    Mod+B hotkey-overlay-title="Show notification history" { spawn "footclient" "-a" "ntfyhistory" "-T" "Notification History" "sh" "-c" "makoctl history -j | tw -f json"; }
-    Mod+Shift+B hotkey-overlay-title="Toggle do-not-disturb mode" { spawn "makoctl" "mode" "-t" "dnd"; }
+    Mod+Space hotkey-overlay-title="Close the latest notification" { spawn "island" "dismiss"; }
+    Mod+B hotkey-overlay-title="Show notification history" { spawn "island" "open" "notification-list"; }
+    Mod+Shift+B hotkey-overlay-title="Toggle do-not-disturb mode" { spawn "island" "dnd"; }
 } 

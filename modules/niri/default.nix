@@ -131,12 +131,12 @@
             {
               text = "niri: immersive";
               icon = "";
-              actions.activate = "niri msg action load-config-file --path ~/.config/niri/src/modes/immersive.kdl && pkill -SIGUSR1 waybar";
+              actions.activate = "niri msg action load-config-file --path ~/.config/niri/src/modes/immersive.kdl";
             }
             {
               text = "niri: normal";
               icon = "";
-              actions.activate = "niri msg action load-config-file --path ~/.config/niri/config.kdl && pkill -SIGUSR1 waybar";
+              actions.activate = "niri msg action load-config-file --path ~/.config/niri/config.kdl";
             }
           ];
         };

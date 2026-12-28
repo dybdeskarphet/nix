@@ -18,11 +18,6 @@ window-rule {
     open-floating true
 }
 
-window-rule {
-    match app-id=r#"ntfyhistory$"#
-    open-floating true
-}
-
 // matplotlib / PyQt windows
 window-rule {
   match app-id=r#"python3"#
