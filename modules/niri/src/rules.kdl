@@ -43,6 +43,15 @@ layer-rule {
     }
 }
 
+// The island asks for its own blur; this makes niri blur the windows under it, not only the
+// wallpaper.
+layer-rule {
+    match namespace="^island$"
+    background-effect {
+        xray false
+    }
+}
+
 layer-rule {
     match namespace="^gtk-layer-shell$"
     geometry-corner-radius 12
