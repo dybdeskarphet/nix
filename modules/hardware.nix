@@ -45,7 +45,7 @@
         };
       };
 
-      # added for waybar to start faster (pipewire starts lazly by default)
+      # start pipewire eagerly so audio/bar clients do not wait on lazy activation
       systemd.user.services.pipewire.wantedBy = [ "default.target" ];
       systemd.user.services.pipewire-pulse.wantedBy = [ "default.target" ];
     };
