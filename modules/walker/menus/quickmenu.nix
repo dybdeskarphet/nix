@@ -12,14 +12,9 @@
             fixed_order = true;
             entries = [
               {
-                text = "reload: waybar";
+                text = "reload: island";
                 icon = "󰑓";
-                actions.activate = "systemctl --user restart waybar.service";
-              }
-              {
-                text = "reload: mako";
-                icon = "󰑓";
-                actions.activate = "systemctl --user restart mako.service";
+                actions.activate = "systemctl --user restart island.service";
               }
               {
                 text = "reload: awww";
