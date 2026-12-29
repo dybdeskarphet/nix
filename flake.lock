@@ -258,11 +258,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1798492053,
-        "narHash": "sha256-+q5MIOB9odZTVyWe5NHgbZ+wxVTw7CPGUiP8TnW4Muk=",
+        "lastModified": 1798514731,
+        "narHash": "sha256-daRXeFc7QAIIzgZpKx2Yjkl2Yj0JNp/ERUhn5m1NEtc=",
         "owner": "dybdeskarphet",
         "repo": "island",
-        "rev": "c66ea02970532a3f3ea85717390b7a3ab9bbc38d",
+        "rev": "6fe688e6e0505f8da0a2174ff0b127ca88cc3d43",
         "type": "github"
       },
       "original": {

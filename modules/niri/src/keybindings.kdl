@@ -118,4 +118,6 @@ binds {
     Mod+Space hotkey-overlay-title="Close the latest notification" { spawn "island" "dismiss"; }
     Mod+B hotkey-overlay-title="Show notification history" { spawn "island" "open" "notification-list"; }
     Mod+Shift+B hotkey-overlay-title="Toggle do-not-disturb mode" { spawn "island" "dnd"; }
+    Mod+I hotkey-overlay-title="Show island briefly" { spawn "island" "show"; }
+
 } 
