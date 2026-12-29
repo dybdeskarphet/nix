@@ -93,6 +93,14 @@
               3
               1
             ];
+            tray.size = [
+              3
+              1
+            ];
+            title.size = [
+              3
+              1
+            ];
 
             niri-mode = {
               exec = ''cat "$XDG_RUNTIME_DIR/island-niri-mode" 2>/dev/null || echo normal'';
