@@ -103,7 +103,6 @@ binds {
     XF86HomePage allow-when-locked=true { spawn "island" "run" "microphone" "toggle"; }
     XF86Launch4 { spawn "island" "toggle"; }
     XF86Search hotkey-overlay-title="Open application launcher" { spawn-sh "nc -U \"$XDG_RUNTIME_DIR/walker/walker.sock\" </dev/null"; }
-    Alt+Shift+XF86TouchpadOff { spawn "t3code-desktop"; }
 
     // TKL Extras
     ISO_Level3_Shift+K allow-when-locked=true { spawn "island" "run" "microphone" "toggle"; }
@@ -118,6 +117,6 @@ binds {
     Mod+Space hotkey-overlay-title="Close the latest notification" { spawn "island" "dismiss"; }
     Mod+B hotkey-overlay-title="Show notification history" { spawn "island" "open" "notification-list"; }
     Mod+Shift+B hotkey-overlay-title="Toggle do-not-disturb mode" { spawn "island" "dnd"; }
-    Mod+I hotkey-overlay-title="Show island briefly" { spawn "island" "show"; }
+    Alt+Shift+XF86TouchpadOff hotkey-overlay-title="Show island briefly" { spawn "island" "show"; }
 
 } 
